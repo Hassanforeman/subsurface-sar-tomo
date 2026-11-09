@@ -1,0 +1,24 @@
+# Raw SAR products are large — never commit them
+data/**
+!data/README.md
+*.cphd
+*.nitf
+*.tif
+*.SAFE/
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+# Outputs
+runs/
+*.png
+!docs/**/*.png
+# macOS / editor cruft
+.DS_Store
+**/.DS_Store
+# Private submission correspondence (cover letters, plans) — keep out of public repo
+paper/submission/
+# Internal working files — never public (standing rule, 13 Aug 2026)
+docs/private/
