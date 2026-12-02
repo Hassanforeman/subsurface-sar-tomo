@@ -438,6 +438,10 @@ specified taper, but pre-registered falsification (ii) was MET on 2/3 scenes (in
           range of my photoshopping skills"; X13-blank vs X33-lit same line called a "negative control" (it is a failed
           repeat, not a known-empty site). Grassi + Howard both say testing on known structures (Gran Sasso, salt
           mines, subway) beats comparing to GPR - agrees with our mine-test position. No new analysis run.
+      [x] 2 Dec ~13:15 AEST: PUBLIC COMMENT POSTED on that video (@hassanforeman6119, 9 points + mine-test offer, ~4.2k
+          chars) -> docs/PUBLIC_COMMENT_COSMICTUSK_2026-12-02.md (lc=UgwerIspcitGrG0mAK54AaABAg). Contains GitHub URL:
+          may be held for channel approval; check it shows publicly. Commitments repeated (target list; run their code).
+          [external] Watch for replies.
       [ ] PENDING Hassan's decision (drafted, NOT sent): message to Sal Pais (antigravity, 13 Nov draft).
       Housekeeping: Mac repo has a stale .git lock renamed to .git/stale-index-lock-2026-11-12 (from a failed pull) and
       runs/_test_p_extract.py, runs/p_0308.npz, runs/p_0208.npz (untracked, safe to delete).
