@@ -428,6 +428,16 @@ specified taper, but pre-registered falsification (ii) was MET on 2/3 scenes (in
           preprint; tightened "same results from noise"; backed Zebker test; listed what makes it decisive: pre-written
           targets, noise/desert/planted controls, second pass, publish either way; conceded notice gave no specifics;
           offered fake-target list and code to Zebker's team). [external] Watch for a Zebker replication.
+      [x] 2 Dec 13:30 AEST: REVIEWED (not replied) Cosmic Tusk podcast, Grassi + George Howard, youtu.be/K3iR9V7Oyy4
+          (premiered 1 Dec, ~18k views; transcript read in browser). Restates the ARF page; nothing new to test except
+          two un-released images (Grand Gallery / Big Void line; Khafre "Belzoni chamber"). New CLAIMS (unverified):
+          "official agency space division" interested + "a paper is in the works" (Manu post); Biondi commercial
+          licence "in the next few months"; Biondi SAR scan of the Titanic (X post) explained as "density boundary".
+          Stated facts worth noting: Grassi, Manu and Biondi now share a WhatsApp group (blind phase over by their own
+          account); Manu co-leads Grassi's paid Jan-Feb "Hall of Records" tour; Grassi on the Khufu overlay: "within the
+          range of my photoshopping skills"; X13-blank vs X33-lit same line called a "negative control" (it is a failed
+          repeat, not a known-empty site). Grassi + Howard both say testing on known structures (Gran Sasso, salt
+          mines, subway) beats comparing to GPR - agrees with our mine-test position. No new analysis run.
       [ ] PENDING Hassan's decision (drafted, NOT sent): message to Sal Pais (antigravity, 13 Nov draft).
       Housekeeping: Mac repo has a stale .git lock renamed to .git/stale-index-lock-2026-11-12 (from a failed pull) and
       runs/_test_p_extract.py, runs/p_0308.npz, runs/p_0208.npz (untracked, safe to delete).
