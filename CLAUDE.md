@@ -1,21 +1,14 @@
-# CLAUDE.md — read this first
+# CLAUDE.md
 
-This repository is an independent reproduction-and-refutation of Biondi & Malanga's SAR Doppler
-"micro-motion tomography" (the disputed Giza "underground city" method).
+This public repository holds ONLY the science: code, pre-registrations, results, figures and the preprint.
 
-## Before doing anything
-
-1. Read **`docs/STATE.md`** — the single source of truth for current status, plus the
-   "settled — do not re-derive" and "actually open" ledgers. It exists specifically to stop
-   sessions repeating finished work. Do not start new analysis until you've checked it.
-2. Follow **`docs/DOCUMENTATION_RULES.md`** — how we record results and supersede old ones.
-   In short: STATE.md is read first and updated last; never silently supersede (banner the old
-   doc + move the ledger item); every number points to a script + a `runs/` JSON.
-3. Technical reference is **`docs/TECHNICAL_BIBLE.md`** (keep it updated when durable facts change).
+## Privacy rule (hard rule)
+- Never commit working logs, status notes, correspondence, conversation content, instructions or approvals,
+  email addresses, contacts, or personal/family/school/job details. No "X asked / X said / run on X's computer".
+- The project status log (STATE), the Technical Bible, comment records and correspondence live in a PRIVATE
+  folder on the author's computer, not on GitHub. Read and update them there.
+- Before every commit: `git diff --cached` and check nothing personal is included. If in doubt, leave it out.
 
 ## Environment notes
-
-- The Cowork sandbox mounts this repo but starts without `sarpy`/`scipy` → `pip install sarpy scipy`.
-- The sandbox and cloud container are blocked from the Umbra/Capella S3 buckets — new scenes are
-  fetched on the author's computer, then the mounted pipeline runs on them.
-- Hand the author one terminal command at a time. Honesty over hype; be the honest counterweight, not a cheerleader.
+- `pip install sarpy scipy` before running the pipeline.
+- Large SAR scenes are not in the repo (see data/README.md and the fetch scripts).

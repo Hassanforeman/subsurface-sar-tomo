@@ -22,3 +22,11 @@ runs/
 paper/submission/
 # Internal working files — never public (standing rule, 13 Aug 2026)
 docs/private/
+# Working logs and correspondence are kept OFF GitHub entirely (privacy rule, 15 Dec 2026)
+docs/STATE.md
+docs/TECHNICAL_BIBLE.md
+docs/DOCUMENTATION_RULES.md
+docs/PUBLIC_COMMENT_*
+docs/MDPI_*
+docs/outreach/
+NOTES*/
