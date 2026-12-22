@@ -29,7 +29,7 @@ Five new noise images: 0.985 to 0.989, shafts 1.8% to 1.9%, none left with a tap
 Half-band looks overlap strongly, so the measured shift is one slow curve. The Fourier transform treats it as if it repeated without end, and at the seam the curve jumps from its last value back to its first. A jump holds every frequency. The mismatch of one place is therefore copied into every layer, and stacking the layers draws a column. Levelling every layer to the same mean, a common display step, makes the column equally bright at all depths.
 
 ## What this does and does not show
-- A second cause exists. With a Hann taper the shafts vanish in noise and in three scenes, but in others up to 82% of their area remains (Oslo). There, strong points of the surface keep a place bright at all depths (`RESULTS_SURFACE_2026-12-23.md`).
+- A second cause exists. With a Hann taper the shafts vanish in noise and in four scenes, but in others up to 82% of their area remains (Oslo). There, strong points of the surface keep a place bright at all depths (`RESULTS_SURFACE_2026-12-23.md`).
 - Given a slow series the relation follows from arithmetic. The test shows that series from real scenes are that slow.
 - It concerns this reconstruction: half-band Hann looks, separations of 0.025 to 0.1 of the band, a plain Fourier transform without a taper. At a separation of 0.2, where readings run into the one-pixel limit, the effect was much weaker in development. Whether the published processing used a taper is not stated in the sources known to the author.
 - It does not explain spirals.
