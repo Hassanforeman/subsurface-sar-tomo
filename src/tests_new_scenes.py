@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """tests_new_scenes.py - tests AA to AG on two long-dwell acquisitions of Giza. Rules: docs/PREREGISTRATION_NEW_SCENES_2026-12-22.md.
 Statistics are those of tests S and U (tests_s_to_w.py), unchanged. Usage:
-  tests_new_scenes.py AA|AB|AF|AG <sensor>_<window>  |  AD <sensor>_<window> <1|2|4>  |  AE <sensor>_<window> <10|11>  |  null <0..3>  |  selftest       (SAR_NEW: folder of the windows; SAR_OUT: output)"""
+  tests_new_scenes.py AA|AB|AF|AG <sensor>_<window>  |  AD <sensor>_<window> <1|2|4>  |  AE <sensor>_<window> <10|11>  |  null <0..3>  |  step0  |  selftest       (SAR_NEW: folder of the windows; SAR_OUT: output)"""
 import json, os, sys, numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tests_s_to_w as tw
@@ -71,6 +71,15 @@ def run(test, key, q=1, nsur=None):
     name = f"test_{test}_{key}" + (f"_q{q}" if test in ("AD", "AE") else ""); tw.save(name, dict(o, test=test, window=key, q=q)); return o
 
 
+def step0():
+    """Focusing check of the ICEYE image: first against second half of the band, registered on the five sharpest of twelve bright points."""
+    out = []
+    for i in range(12):
+        im, lo, hi = cut_band(load(f"iceye_p{i:02d}")); a = np.abs(im) ** 2; r, c = np.unravel_index(a.argmax(), a.shape); r0, c0 = min(max(r - 32, 0), 448), min(max(c - 32, 0), 448); h = [np.abs(cut_band(load(f"iceye_p{i:02d}"), 1, j)[0])[r0:r0 + 64, c0:c0 + 64] for j in (0, 1)]
+        dy, dx = lp.shift_batch(h[0], h[1], "ncc"); out.append(dict(point=i, peak_to_mean=float(a.max() / a.mean()), dx=float(dx), dy=float(dy)))
+    best = sorted(out, key=lambda q: -q["peak_to_mean"])[:5]; m = float(np.median([abs(q["dx"]) for q in best])); tw.save("test_new_step0", dict(points=out, used=[q["point"] for q in best], median_abs_dx=m, passed=m < .5)); print(out, m)
+
+
 def null(block, n=25, nsur=99):
     """False-alarm check: synthetic speckle images with the same steps."""
     out = []
@@ -89,5 +98,6 @@ if __name__ == "__main__":
     a = sys.argv[1:]
     if a[0] == "selftest": selftest()
     elif a[0] == "null": null(int(a[1]))
+    elif a[0] == "step0": step0()
     else: run(a[0], a[1], int(a[2]) if len(a) > 2 else 1)
     print(*a, "done", flush=True)
