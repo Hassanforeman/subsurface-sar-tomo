@@ -1,0 +1,38 @@
+# Results: the deep layers repeat one number per place
+
+Plan: `PREREGISTRATION_LEAK_2026-12-23.md`, locked with the code and an outside time-stamp before the scenes were downloaded. Run once, no change afterwards. Values: `runs/leak_locked/`.
+
+## Answer
+**Confirmed in 12 of 12 scenes** (at least 8 needed). In every new scene the layer at 16 cycles is nearly the same map as |last reading - first reading| of the measured shifts: rank correlation 0.981 to 0.988. In every scene 1.8% to 2.0% of the pixels stay among the brightest 2% through at least 8 of the 15 layers. These are the upright "shafts". Independent layers would give almost none.
+
+| Scene | Date | Layer 16 against the ends | Shafts | Left with a taper | Layer 6 against 16 |
+|---|---|---|---|---|---|
+| Gibraltar | 20210807 | 0.988 | 1.83% | 0.00% | 0.88 |
+| Montserrat | 20241124 | 0.985 | 1.96% | 1.10% | 0.86 |
+| Kunming, China | 20211123 | 0.988 | 1.88% | 0.54% | 0.90 |
+| Central Mongolia | 20260415 | 0.988 | 1.85% | 0.00% | 0.85 |
+| Etna, Sicily | 20240801 | 0.987 | 1.87% | 0.00% | 0.85 |
+| Buenos Aires | 20241121 | 0.987 | 1.91% | 0.65% | 0.92 |
+| Coast of Myanmar | 20240731 | 0.985 | 1.85% | 0.00% | 0.85 |
+| North-west Alaska | 20221009 | 0.987 | 1.91% | 0.14% | 0.87 |
+| Wallis Island | 20241126 | 0.985 | 1.97% | 1.13% | 0.87 |
+| Oslo | 20241126 | 0.982 | 1.86% | 1.52% | 0.90 |
+| Atlas, Morocco | 20240805 | 0.987 | 1.87% | 0.10% | 0.85 |
+| Managua | 20241128 | 0.981 | 1.93% | 1.11% | 0.89 |
+
+Five new noise images: 0.985 to 0.989, shafts 1.8% to 1.9%, none left with a taper.
+
+## Checks
+10 of 10 passed (9 needed). An oscillation planted at one depth was seen at that depth and not above or below it, so a real layer can be told from a shaft. Series that are independent from pair to pair gave neither the correlation nor the shafts, so the answer could have been no.
+
+## How a shaft arises
+Half-band looks overlap strongly, so the measured shift is one slow curve. The Fourier transform treats it as if it repeated without end, and at the seam the curve jumps from its last value back to its first. A jump holds every frequency. The mismatch of one place is therefore copied into every layer, and stacking the layers draws a column. Levelling every layer to the same mean, a common display step, makes the column equally bright at all depths.
+
+## What this does and does not show
+- A second cause exists. With a Hann taper the shafts vanish in noise and in three scenes, but in others up to 82% of their area remains (Oslo). There, strong points of the surface keep a place bright at all depths (`RESULTS_SURFACE_2026-12-23.md`).
+- Given a slow series the relation follows from arithmetic. The test shows that series from real scenes are that slow.
+- It concerns this reconstruction: half-band Hann looks, separations of 0.025 to 0.1 of the band, a plain Fourier transform without a taper. At a separation of 0.2, where readings run into the one-pixel limit, the effect was much weaker in development. Whether the published processing used a taper is not stated in the sources known to the author.
+- It does not explain spirals.
+- It says nothing about what lies beneath any of these places or beneath Giza.
+
+**A check for anyone with the original software:** multiply each pixel's series by a taper that falls to zero at both ends and repeat the transform; and compare the deepest layer with |last reading - first reading|.
