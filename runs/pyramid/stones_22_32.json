@@ -1,0 +1,106 @@
+{
+ "kind": "stones",
+ "seed": "22",
+ "window": 32,
+ "n": 22,
+ "area": 0.01949469324823407,
+ "on_peaked": 0.37222669272330156,
+ "shafts": [
+  {
+   "area": 1008,
+   "range": 32,
+   "azimuth": 55,
+   "y": 539,
+   "x": 193,
+   "layers": 15
+  },
+  {
+   "area": 510,
+   "range": 38,
+   "azimuth": 33,
+   "y": 259,
+   "x": 488,
+   "layers": 15
+  },
+  {
+   "area": 457,
+   "range": 35,
+   "azimuth": 26,
+   "y": 345,
+   "x": 101,
+   "layers": 15
+  },
+  {
+   "area": 442,
+   "range": 26,
+   "azimuth": 32,
+   "y": 433,
+   "x": 216,
+   "layers": 15
+  },
+  {
+   "area": 419,
+   "range": 24,
+   "azimuth": 27,
+   "y": 504,
+   "x": 451,
+   "layers": 14
+  },
+  {
+   "area": 331,
+   "range": 13,
+   "azimuth": 33,
+   "y": 381,
+   "x": 328,
+   "layers": 13
+  },
+  {
+   "area": 307,
+   "range": 19,
+   "azimuth": 52,
+   "y": 235,
+   "x": 414,
+   "layers": 15
+  },
+  {
+   "area": 257,
+   "range": 34,
+   "azimuth": 13,
+   "y": 428,
+   "x": 566,
+   "layers": 15
+  },
+  {
+   "area": 257,
+   "range": 33,
+   "azimuth": 47,
+   "y": 571,
+   "x": 392,
+   "layers": 14
+  },
+  {
+   "area": 246,
+   "range": 13,
+   "azimuth": 51,
+   "y": 198,
+   "x": 318,
+   "layers": 15
+  },
+  {
+   "area": 197,
+   "range": 20,
+   "azimuth": 16,
+   "y": 455,
+   "x": 108,
+   "layers": 13
+  },
+  {
+   "area": 190,
+   "range": 9,
+   "azimuth": 46,
+   "y": 212,
+   "x": 208,
+   "layers": 15
+  }
+ ]
+}

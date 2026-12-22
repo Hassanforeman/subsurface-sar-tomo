@@ -1,0 +1,106 @@
+{
+ "kind": "noise",
+ "seed": "24",
+ "window": 32,
+ "n": 28,
+ "area": 0.01867223636559217,
+ "on_peaked": 0.1427028324531925,
+ "shafts": [
+  {
+   "area": 505,
+   "range": 27,
+   "azimuth": 32,
+   "y": 637,
+   "x": 190,
+   "layers": 14
+  },
+  {
+   "area": 443,
+   "range": 35,
+   "azimuth": 35,
+   "y": 395,
+   "x": 223,
+   "layers": 13
+  },
+  {
+   "area": 272,
+   "range": 28,
+   "azimuth": 17,
+   "y": 403,
+   "x": 509,
+   "layers": 14
+  },
+  {
+   "area": 228,
+   "range": 29,
+   "azimuth": 14,
+   "y": 344,
+   "x": 489,
+   "layers": 14
+  },
+  {
+   "area": 201,
+   "range": 14,
+   "azimuth": 23,
+   "y": 569,
+   "x": 344,
+   "layers": 14
+  },
+  {
+   "area": 199,
+   "range": 22,
+   "azimuth": 16,
+   "y": 301,
+   "x": 639,
+   "layers": 13
+  },
+  {
+   "area": 189,
+   "range": 25,
+   "azimuth": 15,
+   "y": 319,
+   "x": 186,
+   "layers": 14
+  },
+  {
+   "area": 186,
+   "range": 16,
+   "azimuth": 27,
+   "y": 643,
+   "x": 160,
+   "layers": 15
+  },
+  {
+   "area": 184,
+   "range": 18,
+   "azimuth": 16,
+   "y": 452,
+   "x": 220,
+   "layers": 13
+  },
+  {
+   "area": 180,
+   "range": 27,
+   "azimuth": 13,
+   "y": 181,
+   "x": 576,
+   "layers": 15
+  },
+  {
+   "area": 167,
+   "range": 24,
+   "azimuth": 12,
+   "y": 333,
+   "x": 417,
+   "layers": 14
+  },
+  {
+   "area": 158,
+   "range": 12,
+   "azimuth": 24,
+   "y": 437,
+   "x": 626,
+   "layers": 13
+  }
+ ]
+}

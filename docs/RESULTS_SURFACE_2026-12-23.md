@@ -57,4 +57,28 @@ From window 12 to 36 the distance grows by 15.5 pixels; the second reconstructio
 
 A practical check follows for any map of this kind: **repeat it with another window. An outline that changes size with the window belongs to the window.**
 
+## With another tracker (exploratory, after the test)
+The second analyst's processing (rectangular looks, least-squares optical flow, taper on the series, 1 to 3.75 cycles; `src/cross_tracker.py`) was run on the same twelve scenes. Share of the hot spots on the most peaked tenth of the surface (p by shifts; smallest possible value 0.010 to 0.012).
+
+| Scene | Window 32 x 24 | surface in 16 pixels | Window 64 x 64 | surface in 16 pixels |
+|---|---|---|---|---|
+| Florida, Gulf coast | 0.49 (0.010) | 0.30 (0.010) | 0.45 (0.010) | 0.23 (0.021) |
+| Miami, Florida | 0.48 (0.012) | 0.35 (0.012) | 0.41 (0.012) | 0.18 (0.035) |
+| Kilauea, Hawaii | 0.87 (0.010) | 0.48 (0.010) | 0.98 (0.010) | 0.31 (0.010) |
+| Guatemala City | 0.82 (0.010) | 0.51 (0.010) | 0.75 (0.010) | 0.21 (0.103) |
+| Shanghai | 0.64 (0.010) | 0.49 (0.010) | 0.62 (0.010) | 0.23 (0.021) |
+| Western Russia | 0.72 (0.012) | 0.53 (0.012) | 1.00 (0.012) | 0.36 (0.047) |
+| American Samoa | 0.44 (0.010) | 0.29 (0.010) | 0.45 (0.010) | 0.20 (0.010) |
+| Botswana | 0.71 (0.010) | 0.35 (0.010) | 0.53 (0.010) | 0.15 (0.103) |
+| Eastern Turkey | 0.89 (0.010) | 0.53 (0.010) | 0.91 (0.010) | 0.31 (0.010) |
+| Gujarat, India | 0.71 (0.010) | 0.41 (0.010) | 0.54 (0.010) | 0.29 (0.021) |
+| Nevada | 0.64 (0.010) | 0.50 (0.010) | 0.87 (0.010) | 0.25 (0.062) |
+| Connecticut | 0.79 (0.010) | 0.51 (0.010) | 0.53 (0.010) | 0.24 (0.010) |
+
+Median 0.71 and 0.58 (0.48 and 0.23 with 16 pixels for the surface); p at or below 0.05 in 12 of 12 scenes at both windows. Four noise images: 0.05 to 0.12, none significant.
+
+On the twelve scenes of the leak test, which were drawn without the rule on contrast, the same measure is significant in 8 of 12 (32 x 24) and 7 of 12 (64 x 64). It fails on the smoothest ones (Gibraltar, central Mongolia, the coast of Myanmar). The finding is about scenes with contrast.
+
+In that analyst's own simulated scenes the overlap was small (median 13.7%), and the real result was not reproduced there. The cause is not known; those surfaces may be less peaked than real ones.
+
 **Corrections, 23 December 2026, after an outside check:** the turned surface was labelled 180 degrees and is 90; the fourth planted value was given as 52% and is 57%; the settings of the model comparison and the names of the two scenes passed over were missing.

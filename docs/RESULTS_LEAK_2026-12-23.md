@@ -32,6 +32,7 @@ Half-band looks overlap strongly, so the measured shift is one slow curve. The F
 - A second cause exists. With a Hann taper the shafts vanish in noise and in four scenes, but in others up to 82% of their area remains (Oslo). There, strong points of the surface keep a place bright at all depths (`RESULTS_SURFACE_2026-12-23.md`).
 - Given a slow series the relation follows from arithmetic. The test shows that series from real scenes are that slow.
 - It concerns this reconstruction: half-band Hann looks, separations of 0.025 to 0.1 of the band, a plain Fourier transform without a taper. At a separation of 0.2, where readings run into the one-pixel limit, the effect was much weaker in development. Whether the published processing used a taper is not stated in the sources known to the author.
+- **It needs looks with soft edges.** See the last section: with hard-edged (rectangular) looks the effect all but disappears. The taper of the published looks is not disclosed.
 - It does not explain spirals.
 - It says nothing about what lies beneath any of these places or beneath Giza.
 
@@ -50,3 +51,19 @@ Half-band looks overlap strongly, so the measured shift is one slow curve. The F
 - Removing only the mean, or nothing, instead of a straight line changes little at look widths of 0.33 and more.
 - **The effect needs wide looks.** It is strong at half the band, which is what the publications describe, weaker at a third, and gone at a fifth. Where many readings reach the one-pixel limit (separation 0.2) it also fades.
 - So a map made with narrow looks would need another explanation for its shafts.
+
+## The edge of the looks decides, not the tracker (exploratory, after the test)
+The second analyst's processing gives almost no shafts. It differs from this one in the tracker (least-squares optical flow) and in the looks (rectangular, not Hann). `src/explore_leak_taper.py` crosses the two; half-band looks, separation 0.05, window 64. Correlation of layer 16 with the ends; shaft area.
+
+| Image | Hann, correlation | Hann, optical flow | Hamming, correlation | Hamming, optical flow | Rectangular, correlation | Rectangular, optical flow |
+|---|---|---|---|---|---|---|
+| Noise | 0.99; 1.9% | 0.98; 1.7% | 0.79; 1.3% | 0.81; 0.8% | 0.15; 0.0% | 0.16; 0.0% |
+| Gibraltar | 0.99; 1.8% | 0.99; 1.7% | 0.76; 1.1% | 0.77; 0.9% | -0.01; 0.0% | -0.01; 0.0% |
+| Etna | 0.99; 1.9% | 0.98; 1.8% | 0.82; 1.4% | 0.83; 1.1% | 0.07; 0.0% | 0.07; 0.0% |
+| Oslo | 0.98; 1.9% | 0.99; 1.9% | 0.90; 1.7% | 0.93; 1.8% | 0.46; 1.3% | 0.39; 0.8% |
+| Miami | 0.99; 2.0% | 0.99; 2.0% | 0.88; 1.9% | 0.91; 1.9% | 0.28; 0.7% | 0.28; 0.4% |
+| Giza (Khufu, October 2024) | 0.99; 1.9% | 0.99; 1.8% | 0.79; 1.5% | 0.80; 1.3% | 0.13; 0.0% | 0.13; 0.0% |
+
+Both trackers give the same answer for each look shape. Soft edges make the shift series smooth, so only the end gap reaches the deep layers. Hard edges add real scatter from pair to pair, which fills the deep layers with something else. Where the surface has strong points (Oslo, Miami) some shafts remain even then.
+
+**The question that decides whether this explanation can apply to the published maps: was a taper put on the looks, and which one?**
