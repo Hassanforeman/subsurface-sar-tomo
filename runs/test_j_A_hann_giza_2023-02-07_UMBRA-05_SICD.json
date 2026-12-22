@@ -1,0 +1,84 @@
+{
+ "test": "J",
+ "arm": "A",
+ "look_fraction": 0.5,
+ "look_seconds": 0.6354887905087483,
+ "label": "giza_2023-02-07_UMBRA-05_SICD.nitf",
+ "noise": false,
+ "meta": {
+  "collect_s": 1.2709775810174966,
+  "az_imp_resp_bw": 0.9671239711141428,
+  "az_res_m": 0.9158517562951214,
+  "rows": 5674,
+  "cols": 5351
+ },
+ "rows": [
+  {
+   "n_sub": 11,
+   "look_fraction": 0.5,
+   "overlap": 0.9,
+   "window": "hann",
+   "c_fixed": 9.913678022869304,
+   "align_null_median": 1.6945646006380328,
+   "ratio_align": 5.850280372392284,
+   "peak_cells": 1.6923076923076923,
+   "surface_pinned": true,
+   "frac_patches_beyond_guard": 0.3333333333333333,
+   "median_abs_adjacent_disp_px": 0.004071107139480543,
+   "lag1": 0.23483669733566684,
+   "lag2": -0.3736394424617891,
+   "quality": 0.9001884551185159,
+   "pos_ctrl": {
+    "inject_cells": 3.85,
+    "peak_cells": 3.8996655518394645,
+    "ratio_align": 4.316231686943006,
+    "recovered": true
+   },
+   "depth_labels": {
+    "10kHz": {
+     "dz_m": 4.642857142857143,
+     "peak_m": 7.857142857142858
+    },
+    "22kHz": {
+     "dz_m": 2.1103896103896105,
+     "peak_m": 3.5714285714285716
+    }
+   },
+   "verdict": "surface-pinned artifact"
+  },
+  {
+   "n_sub": 21,
+   "look_fraction": 0.5,
+   "overlap": 0.95,
+   "window": "hann",
+   "c_fixed": 10.802243811865425,
+   "align_null_median": 1.7338276658681726,
+   "ratio_align": 6.230286910579564,
+   "peak_cells": 1.68561872909699,
+   "surface_pinned": true,
+   "frac_patches_beyond_guard": 0.20833333333333334,
+   "median_abs_adjacent_disp_px": 0.002168746987362459,
+   "lag1": 0.6725067297964545,
+   "lag2": 0.20871840947905698,
+   "quality": 0.9731555732823388,
+   "pos_ctrl": {
+    "inject_cells": 3.85,
+    "peak_cells": 3.862876254180602,
+    "ratio_align": 4.475251513004822,
+    "recovered": true
+   },
+   "depth_labels": {
+    "10kHz": {
+     "dz_m": 4.642857142857143,
+     "peak_m": 7.82608695652174
+    },
+    "22kHz": {
+     "dz_m": 2.1103896103896105,
+     "peak_m": 3.557312252964427
+    }
+   },
+   "verdict": "surface-pinned artifact"
+  }
+ ],
+ "prereg": "docs/PREREGISTRATION_DISCLOSED_CONFIG_2026-11-09.md"
+}

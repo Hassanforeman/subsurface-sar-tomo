@@ -1,0 +1,51 @@
+{
+ "test": "J",
+ "arm": "A",
+ "look_fraction": 0.5,
+ "look_seconds": 1.6566674593336739,
+ "label": "2023-08-13-07-03-04_UMBRA-05_SICD.nitf",
+ "noise": false,
+ "meta": {
+  "collect_s": 3.3133349186673478,
+  "az_imp_resp_bw": 1.9226918656807523,
+  "az_res_m": 0.46067817902084496,
+  "rows": 8827,
+  "cols": 12209
+ },
+ "rows": [
+  {
+   "n_sub": 11,
+   "look_fraction": 0.5,
+   "overlap": 0.9,
+   "window": "hann",
+   "c_fixed": 4.365475311125846,
+   "align_null_median": 1.480827255217505,
+   "ratio_align": 2.947997678825606,
+   "peak_cells": 1.673913043478261,
+   "surface_pinned": true,
+   "frac_patches_beyond_guard": 0.5,
+   "median_abs_adjacent_disp_px": 0.004461542463831767,
+   "lag1": 0.08525822798326295,
+   "lag2": -0.3948407384524098,
+   "quality": 0.9541346281494683,
+   "pos_ctrl": {
+    "inject_cells": 3.85,
+    "peak_cells": 3.9364548494983276,
+    "ratio_align": 3.750622910609403,
+    "recovered": true
+   },
+   "depth_labels": {
+    "10kHz": {
+     "dz_m": 4.642857142857143,
+     "peak_m": 7.771739130434784
+    },
+    "22kHz": {
+     "dz_m": 2.1103896103896105,
+     "peak_m": 3.5326086956521743
+    }
+   },
+   "verdict": "surface-pinned artifact"
+  }
+ ],
+ "prereg": "docs/PREREGISTRATION_DISCLOSED_CONFIG_2026-11-09.md"
+}

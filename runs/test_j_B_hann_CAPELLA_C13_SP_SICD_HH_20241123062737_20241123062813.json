@@ -1,0 +1,84 @@
+{
+ "test": "J",
+ "arm": "B",
+ "look_fraction": 0.17128088834375763,
+ "look_seconds": 6.0,
+ "label": "CAPELLA_C13_SP_SICD_HH_20241123062737_20241123062813.ntf",
+ "noise": false,
+ "meta": {
+  "collect_s": 35.030177961,
+  "az_imp_resp_bw": 19.6298991735662,
+  "az_res_m": 0.04505804294855085,
+  "rows": 13755,
+  "cols": 119423
+ },
+ "rows": [
+  {
+   "n_sub": 11,
+   "look_fraction": 0.17128088834375763,
+   "overlap": 0.5161637006500001,
+   "window": "hann",
+   "c_fixed": 2.763242539517613,
+   "align_null_median": 1.4709650882702183,
+   "ratio_align": 1.8785235363846533,
+   "peak_cells": 1.7290969899665551,
+   "surface_pinned": true,
+   "frac_patches_beyond_guard": 0.5,
+   "median_abs_adjacent_disp_px": 0.01707194154725499,
+   "lag1": -0.05946870500516046,
+   "lag2": -0.20517944718762993,
+   "quality": 0.11547170583670019,
+   "pos_ctrl": {
+    "inject_cells": 3.85,
+    "peak_cells": 3.918060200668896,
+    "ratio_align": 4.3686961919098914,
+    "recovered": true
+   },
+   "depth_labels": {
+    "10kHz": {
+     "dz_m": 4.642857142857143,
+     "peak_m": 8.027950310559007
+    },
+    "22kHz": {
+     "dz_m": 2.1103896103896105,
+     "peak_m": 3.6490683229813667
+    }
+   },
+   "verdict": "surface-pinned artifact"
+  },
+  {
+   "n_sub": 21,
+   "look_fraction": 0.17128088834375763,
+   "overlap": 0.7580818503250001,
+   "window": "hann",
+   "c_fixed": 3.7529751551224177,
+   "align_null_median": 1.4756570917016996,
+   "ratio_align": 2.543256950564318,
+   "peak_cells": 1.720735785953177,
+   "surface_pinned": true,
+   "frac_patches_beyond_guard": 0.375,
+   "median_abs_adjacent_disp_px": 0.01274766407339056,
+   "lag1": 0.3698999286728401,
+   "lag2": 0.00434414533505794,
+   "quality": 0.48679645635298546,
+   "pos_ctrl": {
+    "inject_cells": 3.85,
+    "peak_cells": 3.8812709030100327,
+    "ratio_align": 5.060623073051037,
+    "recovered": true
+   },
+   "depth_labels": {
+    "10kHz": {
+     "dz_m": 4.642857142857143,
+     "peak_m": 7.989130434782608
+    },
+    "22kHz": {
+     "dz_m": 2.1103896103896105,
+     "peak_m": 3.6314229249011856
+    }
+   },
+   "verdict": "surface-pinned artifact"
+  }
+ ],
+ "prereg": "docs/PREREGISTRATION_DISCLOSED_CONFIG_2026-11-09.md"
+}

@@ -10,7 +10,7 @@ That expected tomogram is a CLOSED, parameter-free matrix quadratic form:
     C[i,j] = min(i,j)+1        random-walk covariance
     P_d                        projection onto polynomials of degree <= d (the detrend)
     H                          analytic1d as a matrix (a = H r)
-    f(z)_k = exp(-i Kz_k z)    the pipeline's steering, Kz_k = k 2pi/(n DZ)
+    f(z)_k = exp(+i Kz_k z)    the pipeline's steering, Kz_k = k 2pi/(n DZ) (sign corrected 22 Dec 2026; code unchanged)
 
 Its peak is a pure number per detrend degree, converging as n grows. No Monte Carlo,
 no free parameter. `--selftest` checks the 24-patch pipeline reproduces it.

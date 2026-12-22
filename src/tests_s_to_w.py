@@ -166,6 +166,28 @@ def run_U(key, nsur=199):
     save(f"test_U_{key}", o); return o
 
 
+def run_U999(key):
+    """DEVIATIONS (22 Dec 2026, decided after the registered run had been read).
+    (1) With 199 surrogates the smallest Holm-adjusted p over seven scenes is 0.07, so the registered rule could never fire:
+        999 fresh surrogates, primary configuration.
+    (2) The shift series is complex, so its spectrum is not symmetric; the registered statistic scanned z >= 2 only.
+        Both the registered one-sided and a two-sided (|z| >= 2) version are computed. The latter decides."""
+    img = crop(key, 512); big = lp.support(crop(key, 2048)); lo, hi = round(big[0] / 4), round(big[1] / 4)
+    n, w, sf, est = UCONF["primary"]; m, sl = lp.pair_bank(lo, hi, n, w, sf); z1, z2 = lp.zaxis(n), np.linspace(-n / 2, n / 2, 599)
+
+    def st(im):
+        sp = lp.spectrum(im); r, c = lp.grid(*im.shape); dy, dx = lp.pair_shifts(lp.looks(sp, m), lp.looks(sp, sl), r, c, est)
+        Y = dx + 1j * dy; Y = Y - Y.mean(1, keepdims=True); o = []
+        for z in (z1, z2):
+            T = lp.focus(Y, z); g = np.abs(z) >= GUARD; p = T.sum(0)
+            o += [p[g].max() / np.median(p[g]), np.mean(T[:, g].max(1) / np.median(T[:, g], 1)), abs(z[p.argmax()])]
+        return o
+    rng = np.random.default_rng([27, list(SCENES).index(key)]); real = st(img); N = np.array([st(lp.surrogate(img, rng)) for _ in range(999)])
+    save(f"test_U999_{key}", dict(test="U999", scene=key, nsur=999, columns=["stack_one", "patch_one", "peak_one", "stack_two", "patch_two", "abs_peak_two"],
+                                  real=real, p=[pval(real[j], N[:, j]) for j in range(6)], null_q=[np.quantile(N[:, j], [.05, .5, .95]).tolist() for j in range(6)],
+                                  null_mean=N.mean(0).tolist(), null_sd=N.std(0).tolist()))
+
+
 # ------------------------------------------------------------------ V: error covariance of the increments, and what it predicts
 def predicted_profile(S, z, deg=2):
     """E|a^H y|^2 for y = analytic(detrend(cumsum(x))), Cov(x) = S."""
@@ -192,7 +214,13 @@ def v_stats(img, lo, hi, rng, n=11, est="phasecorr", clip=8.0):
     for nm, Q in dict(measured=S, independent=cov_models(n, v0, 0), shared=cov_models(n, 0, v0 / 2), lag1_matched=cov_models(n, v0 + 2 * c1, -c1)).items():
         p = predicted_profile(Q, z); out[nm] = dict(peak=float(z[p.argmax()]), r=float(np.corrcoef(p, obs)[0, 1]), power_ratio=float(p.max() / obs.max()))
     T0 = lp.focus(lp.analytic(lp.poly_resid(X, 2)), z); g = np.random.default_rng(1); m = [z[T0[g.integers(len(X), size=len(X))].sum(0).argmax()] for _ in range(200)]
-    return dict(unaccumulated_peak=float(z[T0.sum(0).argmax()]), unaccumulated_peak_ci95=np.percentile(m, [2.5, 97.5]).tolist(), n_patches=int(len(X)), dropped=int(bad.sum()), rms_px=float(np.sqrt(v0)), lag=lag, obs_peak=float(z[obs.argmax()]), models=out)
+    X1 = X[:, 1:]; z1 = lp.zaxis(n - 1, 1101); T1 = lp.focus(lp.analytic(lp.poly_resid(X1, 2)), z1)                 # DEVIATION: dummy zero dropped
+    m1 = [z1[T1[g.integers(len(X1), size=len(X1))].sum(0).argmax()] for _ in range(200)]; T2 = lp.focus(lp.analytic(lp.poly_resid(X1, 0)), z1)
+    pn = lambda T, zz: float(np.mean([zz[T[g.choice(len(T), 24, replace=False)].sum(0).argmax()] <= GUARD for _ in range(400)]))
+    return dict(unaccumulated_nozero_peak=float(z1[T1.sum(0).argmax()]), unaccumulated_nozero_ci95=np.percentile(m1, [2.5, 97.5]).tolist(), nozero_deg0_peak=float(z1[T2.sum(0).argmax()]),
+                pinned24_with_zero=pn(T0, z), pinned24_nozero=pn(T1, z1), min_eig_lag1=float(np.linalg.eigvalsh(cov_models(n, v0 + 2 * c1, -c1)[1:, 1:]).min()),
+                profile_with_zero=(T0.sum(0) / T0.sum(0).max())[::20].tolist(), profile_nozero=(T1.sum(0) / T1.sum(0).max())[::20].tolist(),
+                unaccumulated_peak=float(z[T0.sum(0).argmax()]), unaccumulated_peak_ci95=np.percentile(m, [2.5, 97.5]).tolist(), n_patches=int(len(X)), dropped=int(bad.sum()), rms_px=float(np.sqrt(v0)), lag=lag, obs_peak=float(z[obs.argmax()]), models=out)
 
 
 def run_V(key):
@@ -209,8 +237,8 @@ def run_V(key):
 STR, CAN, BLK = 24, 768, 6
 
 
-def w_tiles(img, est="phasecorr"):
-    lo, hi = 0, img.shape[1]                                            # Test G's own look geometry (full grid)
+def w_tiles(img, est="phasecorr", occ=False):
+    lo, hi = lp.support(img) if occ else (0, img.shape[1])              # default: Test G's own look geometry (full grid)
     st = lp.looks(lp.spectrum(img), lp.adjacent_bank(lo, hi, 11, OV)); r, c = lp.grid(CAN, CAN, stride=STR)
     inc = np.concatenate([lp.adjacent_increments(st, r[i:i + 300], c[i:i + 300], est) for i in range(0, len(r), 300)])
     z = lp.zaxis(11); T = lp.focus(lp.analytic(lp.poly_resid(np.cumsum(inc, 1), 2)), z)
@@ -233,21 +261,26 @@ def run_W(key):
     save(f"test_W_{key}", {e: w_one(key, e) for e in ("phasecorr", "ncc")})
 
 
-def w_one(key, est, nboot=2000):
+def run_Wocc(key):
+    """DEVIATION: test W on the occupied azimuth band."""
+    save(f"test_Wocc_{key}", {e: w_one(key, e, occ=True) for e in ("phasecorr", "ncc")})
+
+
+def w_one(key, est, nboot=2000, occ=False):
     import known_voids_umbra as kv
     name = SCENES[key].split("_SICD")[0]; rd, sicd = kv.open_scene(os.path.join(DATA, SCENES[key])); cr = kv.PIX_CORRECTION.get(name, (0, 0))
     ng = len(range(0, CAN - 63, STR)); G = {}; inj = {}
     AI = (1.0, 2.0, 4.0, 8.0)
     for ri, reg in enumerate(kv.TARGETS + kv.CONTROLS):
         img, r0, c0 = kv.region_crop(rd, sicd, kv.REGIONS[reg], cr); img = img.astype(np.complex64)
-        la, ln = kv.tile_latlon(sicd, r0, c0, ng, ng, cr); t = w_tiles(img, est)
+        la, ln = kv.tile_latlon(sicd, r0, c0, ng, ng, cr); t = w_tiles(img, est, occ)
         m = kv.inside(la, ln, kv.REGIONS[reg]).ravel() & (t["M"] > kv.NODATA_FRAC * np.median(t["M"]))
         ii, jj = np.meshgrid(np.arange(ng), np.arange(ng), indexing="ij")
         G[reg] = dict(c=t["c"][m], M=t["M"][m], b=((ii // BLK) * 100 + jj // BLK).ravel()[m] + 10000 * ri)
         if reg in kv.TARGETS:
             lo, hi = lp.support(img)
             for A in AI:
-                inj.setdefault(A, []).append(w_tiles(lp.inject_motion(img, lambda u: A * np.sin(2 * np.pi * 4 * u), lo, hi), est)["c"][m])
+                inj.setdefault(A, []).append(w_tiles(lp.inject_motion(img, lambda u: A * np.sin(2 * np.pi * 4 * u), lo, hi), est, occ)["c"][m])
     cem = {k: np.concatenate([G[t][k] for t in kv.TARGETS]) for k in "cMb"}; pla = G["P2_plateau"]
     d, n = matched_d(cem["c"], cem["M"], pla["c"], pla["M"]); rng = np.random.default_rng([26, list(SCENES).index(key)])
     def resample(g):

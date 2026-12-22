@@ -1,0 +1,95 @@
+{
+ "label": "giza_2023-02-07_UMBRA-05",
+ "experiment": "e12_planted",
+ "waveform": "tone",
+ "n_sub": 11,
+ "overlap": 0.8,
+ "patch": 64,
+ "n_patch": 24,
+ "walk_rms_px": 0.023722913635244633,
+ "detection_floor_x_walk_rms": 8.430667626883075,
+ "z_target": 16.5,
+ "z_target_cells": 3.3,
+ "z_target_m": 6.964285714285714,
+ "dz_phys": 2.1103896103896105,
+ "detection_floor_px": 0.2,
+ "rows": [
+  {
+   "amp_px": 0.0,
+   "amp_x_walk_rms": 0.0,
+   "peak_cells": 1.7474916387959865,
+   "p05": 1.7474916387959865,
+   "p95": 1.7474916387959865,
+   "contrast": 6.062785620158038,
+   "found_target_frac": 0.0,
+   "pinned_frac": 1.0,
+   "power_ratio": 0.25702059572848357
+  },
+  {
+   "amp_px": 0.01,
+   "amp_x_walk_rms": 0.42153338134415375,
+   "peak_cells": 1.7474916387959865,
+   "p05": 1.7474916387959865,
+   "p95": 1.7474916387959865,
+   "contrast": 6.123670142574278,
+   "found_target_frac": 0.0,
+   "pinned_frac": 1.0,
+   "power_ratio": 0.2599847434185911
+  },
+  {
+   "amp_px": 0.02,
+   "amp_x_walk_rms": 0.8430667626883075,
+   "peak_cells": 1.7474916387959865,
+   "p05": 1.7474916387959865,
+   "p95": 1.7474916387959865,
+   "contrast": 6.0644312938607285,
+   "found_target_frac": 0.0,
+   "pinned_frac": 1.0,
+   "power_ratio": 0.2778873516959156
+  },
+  {
+   "amp_px": 0.05,
+   "amp_x_walk_rms": 2.1076669067207687,
+   "peak_cells": 1.7474916387959865,
+   "p05": 1.7474916387959865,
+   "p95": 1.7474916387959865,
+   "contrast": 4.6886535518471835,
+   "found_target_frac": 0.0,
+   "pinned_frac": 1.0,
+   "power_ratio": 0.41359291915527213
+  },
+  {
+   "amp_px": 0.1,
+   "amp_x_walk_rms": 4.2153338134415375,
+   "peak_cells": 1.7290969899665551,
+   "p05": 1.7290969899665551,
+   "p95": 1.7290969899665551,
+   "contrast": 3.389018277089989,
+   "found_target_frac": 0.0,
+   "pinned_frac": 1.0,
+   "power_ratio": 0.8613469464764548
+  },
+  {
+   "amp_px": 0.2,
+   "amp_x_walk_rms": 8.430667626883075,
+   "peak_cells": 3.163879598662207,
+   "p05": 3.163879598662207,
+   "p95": 3.163879598662207,
+   "contrast": 5.4019348513855485,
+   "found_target_frac": 1.0,
+   "pinned_frac": 0.0,
+   "power_ratio": 0.9566867249813336
+  },
+  {
+   "amp_px": 0.5,
+   "amp_x_walk_rms": 21.076669067207686,
+   "peak_cells": 3.1822742474916383,
+   "p05": 3.1822742474916383,
+   "p95": 3.1822742474916383,
+   "contrast": 13.692808860172969,
+   "found_target_frac": 1.0,
+   "pinned_frac": 0.0,
+   "power_ratio": 0.959714196087834
+  }
+ ]
+}
