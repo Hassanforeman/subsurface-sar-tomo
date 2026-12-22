@@ -57,31 +57,73 @@ def u_stat(im, lo, hi, confs):
     return np.array(o)
 
 
-def run_Y(key, draws=999, confs=("primary", "s20_pc")):
-    img = crop(key, 512); big = lp.support(crop(key, 2048)); lo, hi = round(big[0] / 4), round(big[1] / 4); real = u_stat(img, lo, hi, confs)
-    P, res, ea, er = clean(img); o = dict(test="Y", scene=key, draws=draws, confs=confs, real=real.tolist(), n_points=len(P), point_energy=float(1 - (np.abs(res) ** 2).sum() / (np.abs(img) ** 2).sum()))
-    for nm, asp in (("Y0", None), ("Y1", False), ("Y2", True)):
-        rng = np.random.default_rng([32, list(SCENES).index(key), ("Y0", "Y1", "Y2").index(nm)])
-        if asp is None: D = lambda: lp.surrogate(img, rng)
-        else: pt = points_image(img, P, ea, er, asp); rs = res.astype(np.complex64); D = lambda: pt + lp.surrogate(rs, rng) * np.float32(np.sqrt((np.abs(rs) ** 2).mean()) / SC)
-        SC = 1.0
-        if asp is not None: SC = float(np.sqrt((np.abs(lp.surrogate(rs, np.random.default_rng(0))) ** 2).mean()))
-        N = np.array([u_stat(D(), lo, hi, confs) for _ in range(draws)]); o[nm] = dict(p=[pval(real[j], N[:, j]) for j in range(len(real))], q=np.quantile(N, [.05, .5, .95], 0).tolist(), mean=N.mean(0).tolist(), sd=N.std(0).tolist())
+def family(img, asp):
+    """Fitted stationary generator: returns draw(rng). asp False = Y1, True = Y2. Conditional on the points found in `img`."""
+    P, res, ea, er = clean(img); pt = points_image(img, P, ea, er, asp); rs = res.astype(np.complex64); sc = np.sqrt((np.abs(rs) ** 2).mean())
+
+    def draw(rng):
+        q = lp.surrogate(rs, rng); return (pt + q * np.float32(sc / np.sqrt((np.abs(q) ** 2).mean()))).astype(np.complex64)
+    return draw, dict(n_points=len(P), point_energy=float(1 - (np.abs(res) ** 2).sum() / (np.abs(img) ** 2).sum()))
+
+
+CONFS = ("primary", "s20_pc")
+
+
+def ranks(real, N):
+    """Upper and lower conditional predictive ranks, ties and the observation included."""
+    B = len(N) + 1; return [[float((1 + (N[:, j] >= real[j]).sum()) / B), float((1 + (N[:, j] <= real[j]).sum()) / B)] for j in range(len(real))]
+
+
+def band512(key): b = lp.support(crop(key, 2048)); return round(b[0] / 4), round(b[1] / 4)
+
+
+def run_Y(key, draws=499):
+    img = crop(key, 512); lo, hi = band512(key); real = u_stat(img, lo, hi, CONFS); o = dict(test="Y", scene=key, draws=draws, confs=CONFS, stats=["stacked", "patch"], real=real.tolist())
+    for f, nm in enumerate(("Y0", "Y1", "Y2")):
+        rng = np.random.default_rng([51, list(SCENES).index(key), f]); info = {}
+        if f: draw, info = family(img, f == 2)
+        else: draw = lambda r: lp.surrogate(img, r)
+        N = np.array([u_stat(draw(rng), lo, hi, CONFS) for _ in range(draws if f else 199)]); o[nm] = dict(info, ranks=ranks(real, N), q=np.quantile(N, [.025, .5, .975], 0).tolist(), draws=len(N))
     save(f"test_Y_{key}", o)
 
 
-def run_Z(key):
-    img = crop(key, 2048); lo, hi = lp.support(img); r, c = lp.grid(*img.shape); chk = ((r // 64 // 8) + (c // 64 // 8)) % 2 == 0; sur = lp.surrogate(img, np.random.default_rng([33, list(SCENES).index(key)])); o = dict(test="Z", scene=key)
+def run_Ycal(key, outer=60, inner=59):
+    """Does refitting keep the ranks honest? Pseudo-scenes drawn from the fitted Y1 family, refitted from scratch. Then a moving pseudo-scene: is motion absorbed?"""
+    img = crop(key, 512); lo, hi = band512(key); draw, _ = family(img, False); rng = np.random.default_rng([52, list(SCENES).index(key)]); R = []
+    for _ in range(outer):
+        ps = draw(rng); d, _i = family(ps, False); R.append(ranks(u_stat(ps, lo, hi, CONFS), np.array([u_stat(d(rng), lo, hi, CONFS) for _ in range(inner)])))
+    o = dict(test="Ycal", scene=key, outer=outer, inner=inner, upper_ranks=[[q[0] for q in r] for r in R], motion={})
+    for px in (1., 4.):
+        for c in (2, 3):
+            ps = lp.inject_motion(draw(rng), lambda w: px * np.sin(2 * np.pi * c * w), lo, hi)
+            o["motion"][f"{px:g}px_{c}cyc"] = {nm: ranks(u_stat(ps, lo, hi, CONFS), np.array([u_stat(d(rng), lo, hi, CONFS) for _ in range(199)])) for nm, d in (("Y1", family(ps, False)[0]), ("Y2", family(ps, True)[0]))}
+    save(f"test_Ycal_{key}", o)
+
+
+def run_Z(key, n_sur=4):
+    img = crop(key, 2048); lo, hi = lp.support(img); r, c = lp.grid(*img.shape); i, j = r // 64, c // 64; o = dict(test="Z", scene=key, surrogates=n_sur); rng = np.random.default_rng([53, list(SCENES).index(key)]); sur = [lp.surrogate(img, rng) for _ in range(n_sur)]
     for n in (11, 32):
-        z = lp.zaxis(n, 1101)
+        z = lp.zaxis(n, 1101); bank = lp.adjacent_bank(lo, hi, n, .8)
         for est in ("phasecorr", "ncc"):
-            def inc(im):
-                X = lp.adjacent_increments(lp.looks(lp.spectrum(im), lp.adjacent_bank(lo, hi, n, .8)), r, c, est); k = ~(np.abs(X) > 8).any(1); return X, k
-            X, k = inc(img); XS, kS = inc(sur); A, B = X[chk & k], X[~chk & k]; A = A - A.mean(0); B = B - B.mean(0); C = XS[kS] - XS[kS].mean(0)
-            obs = lp.focus(lp.analytic(lp.poly_resid(np.cumsum(B, 1), 2)), z).mean(0); obs /= obs.sum(); d = {}
-            for nm, S in dict(measured=A.T @ A / len(A), surrogate=C.T @ C / len(C), independent=cov_models(n, 1., 0)).items():
-                p = predicted_profile(S, z); p /= p.sum(); d[nm] = dict(peak=float(z[p.argmax()]), nrmse=float(np.sqrt(((p - obs) ** 2).mean()) / np.sqrt((obs ** 2).mean())))
-            o[f"{n}_{est}"] = dict(obs_peak=float(z[obs.argmax()]), n=[len(A), len(B)], models=d)
+            inc = lambda im: lp.adjacent_increments(lp.looks(lp.spectrum(im), bank), r, c, est); X = inc(img); XS = [inc(s) for s in sur]; res = {}
+            for halo in (4, 8):
+                for excl in (False, True):
+                    folds = []
+                    for a in (0, 16):
+                        for b in (0, 16):
+                            va = (i >= a) & (i < a + 16) & (j >= b) & (j < b + 16); tr = ~((i >= a - halo) & (i < a + 16 + halo) & (j >= b - halo) & (j < b + 16 + halo)); ok = lambda M: ~(np.abs(M) > 8).any(1) if excl else np.ones(len(M), bool)
+                            A, B = X[tr & ok(X)], X[va & ok(X)]; S = np.concatenate([M[tr & ok(M)] for M in XS]); cov = lambda M: (M - M.mean(0)).T @ (M - M.mean(0)) / len(M); f = {}
+                            for cen in (True, False):
+                                Q = B - B.mean(0) if cen else B; obs = lp.focus(lp.analytic(lp.poly_resid(np.cumsum(Q, 1), 2)), z).mean(0); d = {}
+                                v0 = float(np.trace(cov(A)) / (n - 1)); mods = dict(measured=cov(A) if cen else A.T @ A / len(A), surrogate=cov(S) if cen else S.T @ S / len(S), independent=v0 * cov_models(n, 1., 0), shared_look=None)
+                                for nm, M in mods.items():
+                                    if nm == "shared_look":
+                                        M = np.zeros((n, n)); k = np.arange(1, n); M[k, k] = v0; M[k[1:], k[1:] - 1] = M[k[1:] - 1, k[1:]] = -v0 / 2
+                                    p = predicted_profile(M, z); d[nm] = dict(peak=float(z[p.argmax()]), power_ratio=float(p.sum() / obs.sum()), E=float(np.linalg.norm(p / p.sum() - obs / obs.sum()) / np.linalg.norm(obs / obs.sum())))
+                                f["centred" if cen else "uncentred"] = dict(obs_peak=float(z[obs.argmax()]), models=d)
+                            folds.append(dict(n_train=int(len(A)), n_valid=int(len(B)), **f))
+                    res[f"halo{halo}_{'excl8' if excl else 'all'}"] = folds
+            o[f"{n}_{est}"] = res
     save(f"test_Z_{key}", o)
 
 
