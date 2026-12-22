@@ -32,3 +32,12 @@ One bright point (30 times the speckle amplitude) lies in noise, at rest or movi
 - Near the point, the strongest response lies on the rim of the window in 80 of 80 images with a moving point, 75 of 80 with a point at rest and 27 of 80 with no point.
 
 **Meaning.** In a map made this way, a rectangle with straight walls, filled or hollow, can be the footprint of the tracking window around one bright stone or piece of metal. A simple test follows: if the size of a "chamber" changes when the window changes, it belongs to the processing. The published tracker and its window are not disclosed, so this does not show that any published feature arose in this way.
+
+## 3. Correction, 23 December, 01:50
+The tracker of test N4, used in section 2, takes the parabola through the *unnormalised* local covariance at three lags. An outside check of a later plan pointed this out. The documents of tests N4 to N6 and section 2 call it a normalised correlation, which is not exact. The tests of sections 4 to 6 of paper v6.7 use another, normalised tracker and are not affected.
+
+Section 2 was repeated with a properly normalised correlation (`runs/window_edges_ncc.json`):
+- **The rectangles remain.** Eight images per case: a moving point draws a box 4.0 to 4.9 times as strong as its surroundings and 35, 56 and 80 pixels wide for windows of 24, 48 and 72. A point at rest draws a quiet box, 0.53, 0.67 and 0.75 of the median of the map.
+- **One statement is withdrawn in part.** The strongest response near the point lies on the rim of the window in 79 of 80 images with a moving point, but only in 47 of 80 (not 75) with a point at rest, against 25 of 80 with none. The bright sides of the hollow box were largely a product of the missing normalisation.
+
+Tests N4 to N6 compare maps made with one and the same tracker, so their comparisons stand, for that tracker.

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """test_window_edges.py - exploratory: what does one bright point look like in a map made with a sliding box window?
 One point (amplitude 30) in unit speckle, still or moving 2 pixels in azimuth at 3.2 cycles before the looks are formed. Dense tracking and depth transform of test N4, 32 pairs, separation 0.1.
-Usage: test_window_edges.py out.json maps.npz"""
+Usage: test_window_edges.py out.json maps.npz [ncc]     ncc: properly normalised cross-correlation (tests_surface.track) in place of the unnormalised local covariance of test N4"""
 import json, os, sys, numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import test_n4_slices as n4
@@ -18,8 +18,9 @@ def scene(kind, rng):
     return (g + q).astype(np.complex64)
 
 
-def level(img, w):
-    B = n4.block(n4.dense_shifts(img, .1, w, K=32), 1, "az"); i = int(np.argmin(np.abs(n4.ZS - 3.25))); return B[i]
+def level(img, w, ncc=False):
+    if ncc: import tests_surface as ts; ts.K = 32
+    B = n4.block(ts.track(img, .1, w) if ncc else n4.dense_shifts(img, .1, w, K=32), 1, "az"); i = int(np.argmin(np.abs(n4.ZS - 3.25))); return B[i]
 
 
 if __name__ == "__main__":
@@ -28,7 +29,7 @@ if __name__ == "__main__":
         for kind in ("none", "still", "moving"):
             r = []; A = 0
             for s in range(16):
-                m = level(scene(kind, np.random.default_rng([31, s])), w); A = A + m / 16; hy, hx = w[0] // 2, w[1] // 2
+                m = level(scene(kind, np.random.default_rng([31, s])), w, len(sys.argv) > 3); A = A + m / 16; hy, hx = w[0] // 2, w[1] // 2
                 y, x = np.mgrid[:H, :W]; dy, dx = np.abs(y - C[0]), np.abs(x - C[1]); near = (dy <= hy + 14) & (dx <= hx + 14); i = np.argmax(np.where(near, m, -1)); py, px = np.unravel_index(i, m.shape); a, b = abs(py - C[0]), abs(px - C[1])
                 core = (dy <= hy // 2) & (dx <= hx // 2); rim = near & (dy <= hy + TOL) & (dx <= hx + TOL) & ((dy >= hy - TOL) | (dx >= hx - TOL)); far = (dy > hy + 20) | (dx > hx + 20)
                 r.append([a, b, int((abs(a - hy) <= TOL and b <= hx + TOL) or (abs(b - hx) <= TOL and a <= hy + TOL)), m[core].mean(), m[rim].mean(), m[far].mean()])
