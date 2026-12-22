@@ -26,3 +26,13 @@ Positions come from the product geometry (2023-02-07, 2023-03-08) and, for 2023-
 - T: 1,024-pixel crop about the Khafre window of 2023-03-08 and the Khufu window of 2023-02-07; gain and depth recovery as before.
 
 **Reading.** An excess in any window is reported in the abstract. If it occurs, it is followed by test Y on that window. No excess is reported as a null for the lit faces, with the sensitivity measured by test T.
+
+## Addendum, 22 December 2026, after the run and before its follow-up
+**Result that calls for it.** Test S, phase correlation, Khafre on 2023-02-08: p = 0.004, 0.036 after Holm over nine. By the rule above this is an excess. It comes from 11 and 16 looks, at a peak of 1.75 to 1.77 cells. The same window gives p = 0.48 with cross-correlation and no excess in test U; Khafre gives 0.67 on 2023-02-07 and 0.52 on 2023-03-08.
+
+**Follow-up, statistics unchanged (maximum over 15, phase correlation, occupied band).** Test Y as written uses the statistics of test U, which show no excess here, so its two families are applied to the statistic of test S.
+1. *Fresh surrogates:* 1,999 new motion-free draws. Confirms the p-value if it stays below 0.01.
+2. *Stationary scatterers:* 999 draws each of families Y1 and Y2 fitted to this window. A rank of 0.01 or less is incompatible, above 0.05 compatible.
+3. *The rest of the window:* test S reads one row of patches. The same statistic on the seven other rows, 499 draws each, Holm over seven.
+
+**Reading.** The excess stays in the abstract whatever the follow-up shows. Compatible with Y1 or Y2: bright stationary scatterers suffice. Incompatible: unexplained. In neither case is a depth claimed for a peak below two cells.
