@@ -7,6 +7,8 @@ import os, sys, json, numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import lookpair as lp
 LAM = 0.0312
+DESKEW = os.environ.get("SAR_DESKEW") == "1"      # DEVIATION: remove the image's quadratic phase, so that slow time maps onto the same spectral position for every scatterer
+#                                                   (as in a polar-format product). The registered run keeps the phase; across a 423 m crop it displaces the spectrum by 2% of the band.
 GEO = {"giza_0207": dict(R=635756., V=7688., T=1.2704, dx=0.827), "giza_0308": dict(R=634971., V=7676., T=5.0405, dx=0.209)}
 
 
@@ -20,6 +22,7 @@ class Sar:
         s.Nt = int(np.ceil(1.3 * need / 2) * 2); s.t = (np.arange(s.Nt) + .5) / s.Nt * s.T - s.T / 2
         ph = lambda x: np.exp(-4j * np.pi / LAM * (np.sqrt(s.R ** 2 + (s.V * s.t[:, None] - x[None]) ** 2) - np.sqrt(s.R ** 2 + (s.V * s.t[:, None]) ** 2)))
         s.F = ph(s.xs).astype(np.complex64); s.B = ph(s.x).conj().astype(np.complex64)
+        if DESKEW: s.B = s.B * np.exp(-2j * np.pi * s.x ** 2 / (LAM * s.R)).astype(np.complex64)[None]
         s.occ = 2 * s.V * s.T / (LAM * s.R) * s.dx                            # occupied share of the image's azimuth spectrum
 
     def image(s, a, u=None):
@@ -114,4 +117,4 @@ def run(scene, kind, reps, out, mode="main"):
 
 
 if __name__ == "__main__":
-    sc, kd, rp, md = sys.argv[1], sys.argv[2], int(sys.argv[3]), sys.argv[4]; run(sc, kd, rp, f"{os.environ.get('SAR_OUT', 'runs')}/test_X_{sc}_{kd}_{md}.json", md); print("X", *sys.argv[1:], flush=True)
+    sc, kd, rp, md = sys.argv[1], sys.argv[2], int(sys.argv[3]), sys.argv[4]; run(sc, kd, rp, f"{os.environ.get('SAR_OUT', 'runs')}/test_X_{sc}_{kd}_{md}{'_deskew' if DESKEW else ''}.json", md); print("X", *sys.argv[1:], flush=True)
