@@ -24,3 +24,5 @@ Motion along the line of sight appears as a shift in azimuth. The range cell is 
 **Reading.** False alarms are the calls on empty and still_point (32 images); a detector with more than 6 is not credited with finds. A cell counts as recovered when 6 or more of its 8 images are found. On the ground cells the prediction from tests T and X is that neither detector recovers any.
 
 *Development.* Three designs of detector A were tried on practice images with other seeds. The third (follow bright objects) is the one frozen; the first two found almost nothing.
+
+**Record.** Images made after this document and detector A were committed. SHA-256: key 3ad879388886eb64cfb5ca421f45ba05440769ea4e86665379a247c4c1c1cfb2; image archive bfba3097790e8a19ee76fbeb74705d96c714f91fd17ace8bb8220bcf4e3773b3; answers of detector A, unscored, 71d5af361b54898acf764b90f9d2478ea8d890967008f4022f46a10e58e32be4.
