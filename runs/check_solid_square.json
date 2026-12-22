@@ -1,0 +1,90 @@
+[
+ {
+  "input": "empty",
+  "window_range_azimuth": [
+   32,
+   12
+  ],
+  "separation": 46.5,
+  "left_over_centre": 1.7176290154457092,
+  "right_over_centre": 1.4847724437713623,
+  "centre_over_background": 0.9551038444042206
+ },
+ {
+  "input": "empty",
+  "window_range_azimuth": [
+   32,
+   24
+  ],
+  "separation": 38.5,
+  "left_over_centre": 1.4218282103538513,
+  "right_over_centre": 1.3322685956954956,
+  "centre_over_background": 0.9488353729248047
+ },
+ {
+  "input": "empty",
+  "window_range_azimuth": [
+   32,
+   36
+  ],
+  "separation": 45.5,
+  "left_over_centre": 1.38125878572464,
+  "right_over_centre": 1.4389774203300476,
+  "centre_over_background": 0.8815285563468933
+ },
+ {
+  "input": "empty",
+  "window_range_azimuth": [
+   32,
+   48
+  ],
+  "separation": 46.0,
+  "left_over_centre": 1.7671192288398743,
+  "right_over_centre": 1.4330298900604248,
+  "centre_over_background": 0.7531690895557404
+ },
+ {
+  "input": "square",
+  "window_range_azimuth": [
+   32,
+   12
+  ],
+  "separation": 23.0,
+  "left_over_centre": 1.4411196112632751,
+  "right_over_centre": 1.6148216128349304,
+  "centre_over_background": 1.4627131223678589
+ },
+ {
+  "input": "square",
+  "window_range_azimuth": [
+   32,
+   24
+  ],
+  "separation": 28.0,
+  "left_over_centre": 2.186818242073059,
+  "right_over_centre": 2.5306988954544067,
+  "centre_over_background": 1.0598161816596985
+ },
+ {
+  "input": "square",
+  "window_range_azimuth": [
+   32,
+   36
+  ],
+  "separation": 38.5,
+  "left_over_centre": 2.0560749769210815,
+  "right_over_centre": 2.3904346227645874,
+  "centre_over_background": 1.2529049515724182
+ },
+ {
+  "input": "square",
+  "window_range_azimuth": [
+   32,
+   48
+  ],
+  "separation": 50.0,
+  "left_over_centre": 1.9529169797897339,
+  "right_over_centre": 2.2889490127563477,
+  "centre_over_background": 1.3560093641281128
+ }
+]

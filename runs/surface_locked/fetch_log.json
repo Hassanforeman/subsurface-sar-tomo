@@ -1,0 +1,282 @@
+[
+ {
+  "scene": "CAPELLA_C14_SP_SICD_HH_20240514074615_20240514074627",
+  "lon": -82.198,
+  "lat": 27.058,
+  "used": true,
+  "rows": 19721,
+  "cols": 35225,
+  "peakedness": 6.722658962161261,
+  "spectrum_shift": 0,
+  "spacing": [
+   0.21079478856369166,
+   0.1422492504230633
+  ],
+  "incidence": [
+   56.24603077094231
+  ],
+  "pixel": [
+   "RE16I_IM16I"
+  ]
+ },
+ {
+  "scene": "CAPELLA_C13_SP_SICD_HH_20260418135526_20260418135535",
+  "lon": -80.12,
+  "lat": 25.948,
+  "used": true,
+  "rows": 10734,
+  "cols": 35744,
+  "peakedness": 6.566187010788419,
+  "spectrum_shift": 0,
+  "spacing": [
+   0.21079162583128508,
+   0.1401185869500064
+  ],
+  "incidence": [
+   26.905164408015672
+  ],
+  "pixel": [
+   "RE16I_IM16I"
+  ]
+ },
+ {
+  "scene": "CAPELLA_C10_SP_SICD_HH_20250205023005_20250205023011",
+  "lon": -155.27,
+  "lat": 19.408,
+  "used": true,
+  "rows": 6565,
+  "cols": 35758,
+  "peakedness": 2.3360644592407214,
+  "spectrum_shift": 0,
+  "spacing": [
+   0.25267094998130457,
+   0.14134310200810254
+  ],
+  "incidence": [
+   19.3740586867561
+  ],
+  "pixel": [
+   "RE16I_IM16I"
+  ]
+ },
+ {
+  "scene": "CAPELLA_C09_SP_SICD_HH_20241002182556_20241002182627",
+  "lon": -99.916,
+  "lat": 16.846,
+  "used": false,
+  "rows": 13266,
+  "cols": 106644,
+  "peakedness": 1.567481894601138,
+  "spectrum_shift": 0,
+  "spacing": [
+   0.29979250670724417,
+   0.04700195211367592
+  ],
+  "incidence": [
+   52.69330712318087
+  ],
+  "pixel": [
+   "RE16I_IM16I"
+  ]
+ },
+ {
+  "scene": "CAPELLA_C11_SP_SICD_HH_20241126202714_20241126202746",
+  "lon": -90.519,
+  "lat": 14.622,
+  "used": true,
+  "rows": 10405,
+  "cols": 118516,
+  "peakedness": 4.211614630090782,
+  "spectrum_shift": 0,
+  "spacing": [
+   0.24983246513802873,
+   0.04226537361178764
+  ],
+  "incidence": [
+   31.326039043327256
+  ],
+  "pixel": [
+   "RE16I_IM16I"
+  ]
+ },
+ {
+  "scene": "CAPELLA_C08_SP_SICD_HH_20220223132703_20220223132705",
+  "lon": 121.467,
+  "lat": 31.166,
+  "used": true,
+  "rows": 8502,
+  "cols": 12120,
+  "peakedness": 7.812849918103949,
+  "spectrum_shift": 78,
+  "spacing": [
+   0.24982704833333333,
+   0.4174164079052838
+  ],
+  "incidence": [
+   24.985461559103683
+  ],
+  "pixel": [
+   "RE16I_IM16I"
+  ]
+ },
+ {
+  "scene": "CAPELLA_C13_SP_SICD_HH_20241024133528_20241024133555",
+  "lon": 35.802,
+  "lat": 53.798,
+  "used": true,
+  "rows": 8878,
+  "cols": 108648,
+  "peakedness": 2.8627115221267476,
+  "spectrum_shift": 0,
+  "spacing": [
+   0.29139826926070717,
+   0.046105443743846335
+  ],
+  "incidence": [
+   31.16042851207599
+  ],
+  "pixel": [
+   "RE16I_IM16I"
+  ]
+ },
+ {
+  "scene": "CAPELLA_C14_SP_SICD_HH_20241127040143_20241127040217",
+  "lon": -170.705,
+  "lat": -14.275,
+  "used": true,
+  "rows": 12960,
+  "cols": 118164,
+  "peakedness": 2.723998629972022,
+  "spectrum_shift": 0,
+  "spacing": [
+   0.24983320852082452,
+   0.04241441488332327
+  ],
+  "incidence": [
+   40.358532097485025
+  ],
+  "pixel": [
+   "RE16I_IM16I"
+  ]
+ },
+ {
+  "scene": "CAPELLA_C03_SP_SICD_HH_20210429072928_20210429072930",
+  "lon": 24.697,
+  "lat": -24.531,
+  "used": true,
+  "rows": 9923,
+  "cols": 106991,
+  "peakedness": 2.5529787752769737,
+  "spectrum_shift": 0,
+  "spacing": [
+   0.2927660723624844,
+   0.046927526353369935
+  ],
+  "incidence": [
+   35.52259636669798
+  ],
+  "pixel": [
+   "RE16I_IM16I"
+  ]
+ },
+ {
+  "scene": "CAPELLA_C10_SP_SICD_HH_20240214163913_20240214163943",
+  "lon": 38.533,
+  "lat": 39.43,
+  "used": true,
+  "rows": 11812,
+  "cols": 108214,
+  "peakedness": 2.5935221534384163,
+  "spectrum_shift": 0,
+  "spacing": [
+   0.2997925084195082,
+   0.04631076522691805
+  ],
+  "incidence": [
+   45.09126065534073
+  ],
+  "pixel": [
+   "RE16I_IM16I"
+  ]
+ },
+ {
+  "scene": "CAPELLA_C02_SP_SICD_HH_20221010074923_20221010074946",
+  "lon": 69.861,
+  "lat": 22.429,
+  "used": true,
+  "rows": 9553,
+  "cols": 107923,
+  "peakedness": 3.118705053849403,
+  "spectrum_shift": 0,
+  "spacing": [
+   0.2997924580865378,
+   0.04673760843252971
+  ],
+  "incidence": [
+   34.947645554802975
+  ],
+  "pixel": [
+   "RE16I_IM16I"
+  ]
+ },
+ {
+  "scene": "CAPELLA_C13_SP_SICD_HH_20260226105522_20260226105534",
+  "lon": -118.368,
+  "lat": 33.751,
+  "used": false,
+  "rows": 18224,
+  "cols": 35259,
+  "peakedness": 1.6726058255431098,
+  "spectrum_shift": 0,
+  "spacing": [
+   0.2081893306703187,
+   0.14211215576635794
+  ],
+  "incidence": [
+   49.35951887050243
+  ],
+  "pixel": [
+   "RE16I_IM16I"
+  ]
+ },
+ {
+  "scene": "CAPELLA_C13_SP_SICD_HH_20260816232748_20260816232757",
+  "lon": -119.208,
+  "lat": 40.783,
+  "used": true,
+  "rows": 10849,
+  "cols": 35735,
+  "peakedness": 5.6618062971112275,
+  "spectrum_shift": 0,
+  "spacing": [
+   0.20818925897093096,
+   0.14019850637326273
+  ],
+  "incidence": [
+   26.85677571592999
+  ],
+  "pixel": [
+   "RE16I_IM16I"
+  ]
+ },
+ {
+  "scene": "CAPELLA_C11_SP_SICD_HH_20240515070757_20240515070827",
+  "lon": -73.052,
+  "lat": 41.489,
+  "used": true,
+  "rows": 7103,
+  "cols": 120671,
+  "peakedness": 2.7976446878107124,
+  "spectrum_shift": 0,
+  "spacing": [
+   0.3119316679736357,
+   0.04154931625150919
+  ],
+  "incidence": [
+   26.303843961535215
+  ],
+  "pixel": [
+   "RE16I_IM16I"
+  ]
+ }
+]
