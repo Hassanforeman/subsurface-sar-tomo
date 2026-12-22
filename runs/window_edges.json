@@ -1,0 +1,212 @@
+[
+ {
+  "window_range_azimuth": [
+   48,
+   24
+  ],
+  "kind": "none",
+  "median_offset_range": 22.5,
+  "median_offset_azimuth": 13.0,
+  "peak_on_rim": 4,
+  "of": 16,
+  "core": 0.27967092394828796,
+  "rim": 0.29116640985012054,
+  "background": 0.3431510478258133
+ },
+ {
+  "window_range_azimuth": [
+   48,
+   24
+  ],
+  "kind": "still",
+  "median_offset_range": 23.0,
+  "median_offset_azimuth": 14.0,
+  "peak_on_rim": 12,
+  "of": 16,
+  "core": 0.18179071694612503,
+  "rim": 0.23066829144954681,
+  "background": 0.3431526869535446
+ },
+ {
+  "window_range_azimuth": [
+   48,
+   24
+  ],
+  "kind": "moving",
+  "median_offset_range": 23.0,
+  "median_offset_azimuth": 14.0,
+  "peak_on_rim": 16,
+  "of": 16,
+  "core": 1.905680775642395,
+  "rim": 1.3922439813613892,
+  "background": 0.34315258264541626
+ },
+ {
+  "window_range_azimuth": [
+   48,
+   48
+  ],
+  "kind": "none",
+  "median_offset_range": 22.5,
+  "median_offset_azimuth": 25.5,
+  "peak_on_rim": 5,
+  "of": 16,
+  "core": 0.19716127961874008,
+  "rim": 0.2236160859465599,
+  "background": 0.22894367575645447
+ },
+ {
+  "window_range_azimuth": [
+   48,
+   48
+  ],
+  "kind": "still",
+  "median_offset_range": 17.5,
+  "median_offset_azimuth": 26.5,
+  "peak_on_rim": 15,
+  "of": 16,
+  "core": 0.17313438653945923,
+  "rim": 0.2236606478691101,
+  "background": 0.22895615547895432
+ },
+ {
+  "window_range_azimuth": [
+   48,
+   48
+  ],
+  "kind": "moving",
+  "median_offset_range": 17.5,
+  "median_offset_azimuth": 26.0,
+  "peak_on_rim": 16,
+  "of": 16,
+  "core": 1.6153590679168701,
+  "rim": 1.4389870166778564,
+  "background": 0.22895541042089462
+ },
+ {
+  "window_range_azimuth": [
+   48,
+   72
+  ],
+  "kind": "none",
+  "median_offset_range": 26.0,
+  "median_offset_azimuth": 24.0,
+  "peak_on_rim": 6,
+  "of": 16,
+  "core": 0.1650855541229248,
+  "rim": 0.1881604939699173,
+  "background": 0.1821857988834381
+ },
+ {
+  "window_range_azimuth": [
+   48,
+   72
+  ],
+  "kind": "still",
+  "median_offset_range": 13.0,
+  "median_offset_azimuth": 39.0,
+  "peak_on_rim": 16,
+  "of": 16,
+  "core": 0.17648299783468246,
+  "rim": 0.18346887081861496,
+  "background": 0.1821703091263771
+ },
+ {
+  "window_range_azimuth": [
+   48,
+   72
+  ],
+  "kind": "moving",
+  "median_offset_range": 20.5,
+  "median_offset_azimuth": 37.5,
+  "peak_on_rim": 16,
+  "of": 16,
+  "core": 1.4108441472053528,
+  "rim": 0.9851114749908447,
+  "background": 0.1821603626012802
+ },
+ {
+  "window_range_azimuth": [
+   24,
+   48
+  ],
+  "kind": "none",
+  "median_offset_range": 14.0,
+  "median_offset_azimuth": 20.5,
+  "peak_on_rim": 5,
+  "of": 16,
+  "core": 0.31308789551258087,
+  "rim": 0.337189644575119,
+  "background": 0.336108461022377
+ },
+ {
+  "window_range_azimuth": [
+   24,
+   48
+  ],
+  "kind": "still",
+  "median_offset_range": 10.0,
+  "median_offset_azimuth": 27.0,
+  "peak_on_rim": 16,
+  "of": 16,
+  "core": 0.19411436468362808,
+  "rim": 0.26121994853019714,
+  "background": 0.33605654537677765
+ },
+ {
+  "window_range_azimuth": [
+   24,
+   48
+  ],
+  "kind": "moving",
+  "median_offset_range": 10.0,
+  "median_offset_azimuth": 26.0,
+  "peak_on_rim": 16,
+  "of": 16,
+  "core": 1.9040703773498535,
+  "rim": 1.2746407985687256,
+  "background": 0.33604857325553894
+ },
+ {
+  "window_range_azimuth": [
+   72,
+   48
+  ],
+  "kind": "none",
+  "median_offset_range": 31.0,
+  "median_offset_azimuth": 23.5,
+  "peak_on_rim": 7,
+  "of": 16,
+  "core": 0.16843874752521515,
+  "rim": 0.18624122440814972,
+  "background": 0.1845140904188156
+ },
+ {
+  "window_range_azimuth": [
+   72,
+   48
+  ],
+  "kind": "still",
+  "median_offset_range": 30.5,
+  "median_offset_azimuth": 27.0,
+  "peak_on_rim": 16,
+  "of": 16,
+  "core": 0.1460137665271759,
+  "rim": 0.162700816988945,
+  "background": 0.18448495864868164
+ },
+ {
+  "window_range_azimuth": [
+   72,
+   48
+  ],
+  "kind": "moving",
+  "median_offset_range": 23.0,
+  "median_offset_azimuth": 25.0,
+  "peak_on_rim": 16,
+  "of": 16,
+  "core": 1.4120267629623413,
+  "rim": 0.991415947675705,
+  "background": 0.1844743937253952
+ }
+]
