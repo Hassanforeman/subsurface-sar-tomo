@@ -9,7 +9,7 @@ Plan: `PREREGISTRATION_SURFACE_2026-12-23.md`, locked with the code and an outsi
 
 Left of each pair: the radar image of the surface, hottest 2% of the depth map outlined. Right: the depth map (tracking window 64 pixels, one separation). Percentages: median over the 18 settings.
 
-| Scene | Date | Share | p | Range over 18 settings | 16-pixel window: share (p) | Surface turned by 180 degrees | Nine motion-free models: share | Map predicted from the surface, r |
+| Scene | Date | Share | p | Range over 18 settings | 16-pixel window: share (p) | Surface turned by 90 degrees | Nine motion-free models: share (window 64) | Map predicted from the surface, r |
 |---|---|---|---|---|---|---|---|---|
 | Florida, Gulf coast | 20240514 | 0.60 | 0.007 | 0.09 to 0.78 | 0.24 (0.007) | 0.06 | 0.81 to 1.00 | 0.38 |
 | Miami, Florida | 20260418 | 0.67 | 0.007 | 0.58 to 0.87 | 0.24 (0.007) | 0.09 | 0.83 to 0.98 | 0.49 |
@@ -24,7 +24,7 @@ Left of each pair: the radar image of the surface, hottest 2% of the depth map o
 | Nevada | 20260816 | 0.76 | 0.007 | 0.53 to 0.89 | 0.27 (0.007) | 0.05 | 0.72 to 0.96 | 0.62 |
 | Connecticut | 20240515 | 0.81 | 0.007 | 0.47 to 0.96 | 0.34 (0.007) | 0.01 | 0.52 to 0.96 | 0.29 |
 
-Fourteen scenes were drawn. Two were passed over by the rule on peakedness fixed beforehand (values 1.57 and 1.67).
+Fourteen scenes were drawn. Two were passed over by the rule on peakedness fixed beforehand: CAPELLA_C09_SP_SICD_HH_20241002182556_20241002182627 (1.57) and CAPELLA_C13_SP_SICD_HH_20260226105522_20260226105534 (1.67). All scene names, pixel spacings and incidence angles are in `runs/surface_locked/fetch_log.json`; one scene (Shanghai) needed a shift of its Doppler spectrum.
 
 ## Checks
 - Fresh noise: 0 of 20 images gave a false alarm (at most 3 allowed).
@@ -32,12 +32,12 @@ Fourteen scenes were drawn. Two were passed over by the rule on peakedness fixed
 
 ## Secondary
 - *Prediction.* Images with the brightness and spectrum of each scene, but with fresh speckle and no motion, predict where the real depth map is hot in 12 of 12 scenes (p = 0.007 each; at least 8 needed). The correlations are moderate, 0.16 to 0.62.
-- *More than the surface explains?* The real share lies above all nine models in 2 scenes, below all nine in 2, and among them in 8. With nine models one expects about 2.4 of 12 outside by chance alone. No sign of an excess.
+- *More than the surface explains?* Compared at window 64, the six settings used for the models, the real share lies above all nine models in 2 scenes (Kilauea; Gujarat, 0.89 there), below all nine in 2 (both in Florida), and among them in 8. The main column is the median over all 18 settings, for which Gujarat is 0.79. With nine models one expects about 2.4 of 12 outside by chance alone. No sign of an excess.
 
 ## What this does and does not show
 - It shows that, with this reconstruction, bright and sharply peaked surface features decide where a depth map is hot. This happens in towns, ports, lava, fields and desert, with no underground structure assumed anywhere.
 - It does not show that nothing lies beneath any of these places, or beneath Giza.
-- It does not make a real deep signal visible, and it warns that one could be hidden. When squares were planted in five real scenes (reported without a rule), they held 86%, 19%, 52%, 52% and 1% of the hot spots: the surface can outshine them.
+- It does not make a real deep signal visible, and it warns that one could be hidden. When squares were planted in five real scenes (reported without a rule), they held 86%, 19%, 52%, 57% and 1% of the hot spots: the surface can outshine them.
 - The published processing is not disclosed in full. The result applies to this reconstruction, and to others as far as they track a moving window between looks.
 - Part of the share comes from the tracking window itself, which spreads one strong point over a rectangle. With a 16-pixel window the shares fall to 15% to 41%, still p <= 0.05 in 11 of 12 scenes.
 - The rule on peakedness leaves out the smoothest scenes, so the result is about scenes with contrasts.
@@ -56,3 +56,5 @@ A second, independently written reconstruction (iterative optical flow) gave bri
 From window 12 to 36 the distance grows by 15.5 pixels; the second reconstruction gave 15.5 to 20.5 pixels, depending on the shape. Without a patch the distance does not follow the window (46.5, 38.5, 45.5, 46.0). The peak search alone gives ratios of 1.3 to 1.8 there, so only the excess over that, and the trend, count. At window 48 the distance is close to that of empty noise and carries little weight.
 
 A practical check follows for any map of this kind: **repeat it with another window. An outline that changes size with the window belongs to the window.**
+
+**Corrections, 23 December 2026, after an outside check:** the turned surface was labelled 180 degrees and is 90; the fourth planted value was given as 52% and is 57%; the settings of the model comparison and the names of the two scenes passed over were missing.

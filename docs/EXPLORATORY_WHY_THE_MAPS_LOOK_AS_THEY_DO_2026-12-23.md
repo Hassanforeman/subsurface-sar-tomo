@@ -1,5 +1,7 @@
 # Why do the published maps look as they do? Exploratory work of 23 December 2026
 
+**Erratum (23 December 2026):** `dense_shifts` in `src/test_n4_slices.py` computes an unnormalised local covariance. All comparisons within sections 2 and 3 used the same tracker. The code is left as it was, because later plans quote its checksum.
+
 Nothing here was fixed beforehand. It gives hypotheses to test on scenes not used so far.
 
 ## 1. What sets the published maps apart from noise maps

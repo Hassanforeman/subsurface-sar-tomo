@@ -1,4 +1,7 @@
 # Test N6: open river water (22 December 2026)
+
+**Erratum (23 December 2026):** `dense_shifts` in `src/test_n4_slices.py` computes an unnormalised local covariance, not the normalised correlation stated here and in its docstring. All comparisons within this test used the same tracker. The code is left as it was, because later plans quote its checksum.
+
 Rules: fourth addendum of `PREREGISTRATION_RECREATION_2026-12-22.md`. 30,000 cuts per input.
 
 | Input | Side | Face | Body | Front | Beside the Great Sphinx | Share of cuts within the grain limit |

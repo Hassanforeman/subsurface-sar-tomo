@@ -1,5 +1,7 @@
 # Rules for the recreation of the published pictures (test N), fixed before the search (22 December 2026)
 
+**Erratum (23 December 2026):** `dense_shifts` in `src/test_n4_slices.py` computes an unnormalised local covariance, not the normalised correlation stated here and in its docstring. All comparisons within this test used the same tracker. The code is left as it was, because later plans quote its checksum.
+
 **Question.** Can heat maps like the published ones be produced by the published kind of processing from inputs that contain no structure and no motion, and how much selection does it take?
 
 **What a success would and would not show.** It would show that such a picture, by itself, is not evidence of a structure. It would not show how the published pictures were made. The published settings are not disclosed, and nothing here is a statement about the authors' intentions. Every step below is marked *stated* (in the paper, the patent, the slides or recorded talks) or *assumed*.

@@ -1,4 +1,7 @@
 # Test N4: published maps matched by cuts through noise and bare desert (22 December 2026)
+
+**Erratum (23 December 2026):** `dense_shifts` in `src/test_n4_slices.py` computes an unnormalised local covariance, not the normalised correlation stated here and in its docstring. All comparisons within this test used the same tracker. The code is left as it was, because later plans quote its checksum.
+
 Rules: second addendum of `PREREGISTRATION_RECREATION_2026-12-22.md`. Code: `src/test_n4_slices.py`. 120,000 cuts from synthetic speckle, 60,000 from bare desert, no smoothing step.
 
 | Published map | Best r, speckle | Share of 100 held-out noise maps matched no better | Best r, desert | Same share |

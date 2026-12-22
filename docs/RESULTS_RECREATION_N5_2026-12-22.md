@@ -1,4 +1,7 @@
 # Test N5: calibrated on one known shaft, tested on another (22 December 2026)
+
+**Erratum (23 December 2026):** the tracker in `src/test_n5_known.py`, like `dense_shifts` in `src/test_n4_slices.py`, computes an unnormalised local covariance, not the normalised correlation stated in the plan. All comparisons within this test used the same tracker. The code is left as it was, because later plans quote its checksum.
+
 Rules: third addendum of `PREREGISTRATION_RECREATION_2026-12-22.md`. Code: `src/test_n5_known.py`. The setting and depth scale that score best at Campbell's Tomb (of 1,800) are applied unchanged at the Osiris Shaft. p is the share of places that score at least as well as Osiris.
 
 | Image | Places | Primary p, Osiris | Holm | Calibration p | Agreement p |
