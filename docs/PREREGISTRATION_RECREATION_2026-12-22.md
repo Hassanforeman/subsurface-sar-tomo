@@ -20,6 +20,8 @@
 3. *Will the search find anything?* Three shapes that are certainly not under Giza (a question mark, a key, a teapot) are searched for in the same way.
 4. The best candidate for each target is shown whatever its quality, beside the median candidate.
 
+**Joined slices** (*stated: the slides describe several views registered and fused*). A second search, reported separately, forms every candidate from four parallel lines 8 pixels apart, processed alike and combined by their mean or their maximum. About 25,000 candidates.
+
 **Illustrations.** The later steps of the presentation (hand-placed tags; a three-dimensional model; shafts and cubes) are illustrated from noise with models drawn for this paper, and labelled as illustrations.
 
 **Two versions.** A second analyst builds its own version from the same targets and score without seeing this one. A referee who does not know which is which ranks them.

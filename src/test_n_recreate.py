@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """test_n_recreate.py - test N: heat maps from inputs without structure, searched for the best match to a target. Rules: docs/PREREGISTRATION_RECREATION_2026-12-22.md.
 Library: make_lines (shift series along lines), render (series -> 64 x 96 map).
-Usage: test_n_recreate.py holdout targets.npz all_targets.npz  |  <speckle|desert> <block> all_targets.npz out.npz <sources>"""
+Usage: test_n_recreate.py holdout targets.npz all_targets.npz  |  <speckle|desert|slices> <block> all_targets.npz out.npz <sources>"""
 import os, sys, numpy as np, scipy.fft as sf
 from scipy.ndimage import uniform_filter, zoom
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -9,12 +9,13 @@ import lookpair as lp
 NK = 13; OUT = (64, 96)
 
 
-def make_lines(img, rng, lines=4, length=384):
+def make_lines(img, rng, lines=4, length=256, dr=None):
     """Complex shift series along `lines` rows. One draw of the processing choices that are fixed before the transform."""
     n = int(rng.choice([32, 64, 128])); sep = float(rng.choice([.05, .1, .2])); est = str(rng.choice(["ncc", "phasecorr", "hann_pc"])); stride = int(rng.choice([1, 2, 4])); lo, hi = lp.support(img); sp = lp.spectrum(img)
     m, s = lp.pair_bank(lo, hi, n, .5, sep); W = img.shape[1]; P = min(length // stride, (W - 64) // stride); out = []
-    for _ in range(lines):
-        r = int(rng.integers(0, img.shape[0] - 64)); c0 = int(rng.integers(0, W - 64 - (P - 1) * stride + 1)); c = c0 + stride * np.arange(P); q = sp[r:r + 64]
+    r0, k0 = int(rng.integers(0, img.shape[0] - 64 - (dr or 0) * (lines - 1))), int(rng.integers(0, W - 64 - (P - 1) * stride + 1))
+    for j in range(lines):
+        r, c0 = (r0 + dr * j, k0) if dr else (int(rng.integers(0, img.shape[0] - 64)), int(rng.integers(0, W - 64 - (P - 1) * stride + 1))); c = c0 + stride * np.arange(P); q = sp[r:r + 64]
         dy, dx = lp.pair_shifts(lp.looks(q, m), lp.looks(q, s), np.zeros(P, int), c, est); out.append((dx + 1j * dy).astype(np.complex64))
     return out, dict(n=n, sep=sep, est=est, stride=stride)
 
@@ -44,6 +45,11 @@ def source(kind, rng, desert=None):
     r, c = rng.integers(desert.shape[0] - 128), rng.integers(desert.shape[1] - 512); return desert[r:r + 128, c:c + 512]
 
 
+def fused(Y, k, size=OUT):
+    """Four parallel slices joined by their mean or maximum (choice tied to the flip draw), rescaled to 0-1."""
+    M = np.array([render(y, k, size) for y in Y]); M = M.max(0) if k["ud"] ^ k["lr"] else M.mean(0); return (M - M.min()) / (np.ptp(M) + 1e-12)
+
+
 def corr_len(m):
     """Lags (rows, columns) at which the autocorrelation of a map falls to one half."""
     m = np.asarray(m, float) - np.mean(m); A = np.fft.ifft2(np.abs(np.fft.fft2(m, (128, 192))) ** 2).real; A /= A[0, 0]; f = lambda v: float(np.argmax(v < .5)); return f(A[:64, 0]), f(A[0, :96])
@@ -69,9 +75,10 @@ def unit(M): M = np.asarray(M, np.float32).reshape(len(M), -1); M = M - M.mean(1
 def search(kind, block, targets, out, sources, per_line=45, desert=None):
     z = np.load(targets); names = list(z.files); T = unit([z[k] for k in names]); best = {}; R = []; first = {}
     for i in range(sources):
-        rng = np.random.default_rng([92, kind == "desert", block, i]); img = source(kind, rng, desert); L, f = make_lines(img, rng)
+        rng = np.random.default_rng([92, dict(speckle=0, desert=1, slices=2)[kind], block, i]); img = source("speckle" if kind == "slices" else kind, rng, desert); L, f = make_lines(img, rng, dr=8 if kind == "slices" else None)
+        if kind == "slices": L = [np.stack(L)]
         for l, Y in enumerate(L):
-            K = [knobs(rng, f["n"]) for _ in range(per_line)]; M = np.nan_to_num(np.array([render(Y, k) for k in K])); r = unit(M) @ T.T; R.append(r.astype(np.float16)); j = r.argmax(0)
+            K = [knobs(rng, f["n"]) for _ in range(per_line)]; M = np.nan_to_num(np.array([fused(Y, k) if Y.ndim == 3 else render(Y, k) for k in K])); r = unit(M) @ T.T; R.append(r.astype(np.float16)); j = r.argmax(0)
             for t in range(len(T)):
                 if r[j[t], t] > best.get(t, (-1,))[0]: best[t] = (float(r[j[t], t]), M[j[t]], Y, dict(block=block, source=i, line=l, **f, **K[j[t]]))
         if i % 40 == 39: save(out, names, R, best)
@@ -87,9 +94,10 @@ def holdout(targets, out, n=100):
     z = np.load(targets); C = np.array([corr_len(z[k]) for k in z.files]); lo, hi = C.min(0) / 1.25, C.max(0) * 1.25; H = []; i = tried = 0
     while len(H) < n:
         rng = np.random.default_rng([93, i]); i += 1; L, f = make_lines(source("speckle", rng), rng)
-        for Y in L:
-            m = render(Y, knobs(rng, f["n"])); tried += 1; c = corr_len(m)
-            if np.isfinite(m).all() and lo[0] <= c[0] <= hi[0] and lo[1] <= c[1] <= hi[1] and len(H) < n: H.append(m); break
+        for Y in L:                                                                                     # at most one map per line, up to 12 draws of the later choices
+            for _ in range(12):
+                m = render(Y, knobs(rng, f["n"])); tried += 1; c = corr_len(m)
+                if np.isfinite(m).all() and lo[0] <= c[0] <= hi[0] and lo[1] <= c[1] <= hi[1] and len(H) < n: H.append(m); break
     np.savez(out, **{k: z[k] for k in z.files}, **{f"shape_{k}": v for k, v in shapes().items()}, **{f"held_{j:03d}": h for j, h in enumerate(H)}); print("published correlation lengths", C.tolist(), "range", lo, hi, "tried", tried)
 
 
