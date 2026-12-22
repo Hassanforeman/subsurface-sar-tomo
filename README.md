@@ -7,18 +7,18 @@ An independent, **controls-first reproduction** of the single-pass SAR Doppler
 "micro-motion tomography" method of F. Biondi & C. Malanga — the method behind the
 disputed 2025 claims of an "underground city" beneath the Giza plateau.
 
-**Result, in short (paper v6.4):** the method, as published, gives no measurement of depth; the pipelines that can be
-rebuilt from its paper and patent return, at Giza, nothing that motion-free radar speckle does not; and the recognisable
+**Result, in short (paper v6.5):** the method, as published, gives no measurement of depth; the pipelines that can be
+rebuilt from its paper and patent show, at Giza, no significant excess over motion-free radar speckle under the primary statistics; and the recognisable
 shapes in the published images are not present in the tomograms shown beside them.
 
 - **Depth is a label.** The patent's "steering matrix" is, in its own words, an approximation of a **discrete Fourier
   transform**. Multiply the assumed sound wavelength (or divide the assumed ~22 kHz frequency) and every reported depth
   scales with it, while no pixel changes. A single pass does not measure that number.
-- **Overlapping looks cannot report ordinary ground motion.** On speckle, neighbouring looks correlate only through the
-  data they share. Motion of up to 8 pixels, imposed before the looks are formed, is not transmitted by either tracker.
-  Bright, persistent scatterers do carry it. One pixel already means 2.5-10 mm/s of ground velocity.
-- **The shallow peak is made by the processing.** Accumulated registration errors place it at 1.7 resolution cells without
-  any satellite data.
+- **Looks from one image are poor carriers of ground motion.** For ideal homogeneous speckle a motion common to the scene leaves
+  the statistics of the image unchanged, so no estimator can detect it; in simulation none was recovered.
+  Textured ground and bright scatterers carry part of it. One pixel already means 2.5-10 mm/s of ground velocity.
+- **The shallow peak is made by the processing.** A running total of equal, independent errors places it at 1.7 resolution
+  cells without any satellite data, within 0.11 cell of what seven real scenes show.
 - **Two pipelines, no detection at Giza.** This holds for the earlier accumulated reconstruction and for the fixed
   master-slave pair that the paper and patent describe, each compared with matched, motion-free surrogates.
 - **The published imagery** has been audited separately; that audit does not depend on any reconstruction.
@@ -32,18 +32,20 @@ allegation of intent.**
 
 ## The paper
 
-`paper/Giza_SAR_Doppler_Reproduction_v6.4.pdf` is the current version (source: `paper/PAPER_v6.4_2026-12-22.md`).
+`paper/Giza_SAR_Doppler_Reproduction_v6.5.pdf` is the current version (source: `paper/PAPER_v6.5_2026-12-22.md`).
 Earlier versions are kept in `paper/` for the record. Build it (pandoc and xelatex) with:
 
 ```bash
-bash paper/build_v6.4.sh
+bash paper/build_v6.5.sh
 ```
 
-The follow-up tests S to W of this version run with:
+The follow-up tests run with (X needs no satellite data):
 
 ```bash
 python3 src/tests_s_to_w.py --selftest          # no data needed
 SAR_DATA=/path/to/sicds python3 src/tests_s_to_w.py S
+SAR_DESKEW=1 python3 src/test_x_phase_history.py giza_0308 points 8 main
+SAR_DATA=/path/to/sicds python3 src/tests_y_z.py Y butte
 ```
 
 ## Reproduce the analysis
@@ -77,7 +79,7 @@ python3 src/tomogram.py --selftest      # also: subaperture.py, micromotion.py, 
 
 ```
 subsurface-sar-tomo/
-├── paper/        the preprint + reportlab build scripts (build_v6.4.sh is current)
+├── paper/        the preprint + reportlab build scripts (build_v6.5.sh is current)
 ├── src/          the pipeline: subaperture, micromotion, tomogram, stack, steering stress test
 ├── docs/         method analysis, patent decode, ground-truth dossiers, technical reference
 ├── reference/    pinned scene metadata
