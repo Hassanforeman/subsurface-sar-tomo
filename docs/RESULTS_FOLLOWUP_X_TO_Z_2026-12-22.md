@@ -56,7 +56,7 @@ N = 11, phase correlation, all patches, halo 4 patches, means over four quadrant
 | measured on motion-free surrogates | 0.12 | 0.27 | 3 of 7 |
 
 Rule for "improves on independent errors": not met by any covariance. With cross-correlation: 0.19 (independent), 0.13 (measured, 5 of 7), 0.12 (surrogate, 6 of 7, reduction above 10%: met).
-Wider halo, uncentred series, 32 looks and exclusion of shifts above 8 px do not change the picture. Total power is not predicted in scenes with large shift outliers (ratios up to 72).
+Wider halo, uncentred series and 32 looks do not change the picture. Leaving out patches with shifts above 8 px does for cross-correlation: the measured covariance then meets the rule (0.19 to 0.11, 6 of 7). Total power is not predicted in scenes with large shift outliers (ratios up to 72).
 
 ## Test Y — stationary bright scatterers
 Two-sided conditional ranks, + above and - below the median of the draws (Y0 speckle 199 draws; Y1 and Y2 499):
@@ -71,7 +71,7 @@ Two-sided conditional ranks, + above and - below the median of the draws (Y0 spe
 | bingham | 96 (3%) | +0.680, +0.672, +0.732 | +0.320, +0.276, +0.332 | +0.420, +0.396, +0.408 | +0.080, +0.204, +0.256 |
 | cairo | 422 (37%) | -0.020, -0.064, -0.116 | -0.010, -0.016, -0.008 | +0.180, +0.224, +0.272 | +0.080, +0.900, +0.652 |
 
-By the rules: Butte's primary stacked excess is incompatible with both stationary families. No Giza scene is above its surrogates in the primary configuration;
+By the rules: Butte's primary stacked excess is incompatible with both stationary families. No Giza scene shows an excess that meets the criterion in the primary configuration;
 02-08 is incompatible on the low side (patch statistic). In the pair-0.20 phase-correlation patch statistic 02-07 is incompatible with Y2 and borderline with Y1; Butte, Cairo, Bingham Canyon, 02-08 and 03-08 are compatible; Komati is borderline.
 
 **Calibration on Butte** (60 refitted pseudo-scenes, 59 draws each): share of upper ranks <= 0.05 is 0, 3, 3 and 7% for the four statistics (order as in the table).
