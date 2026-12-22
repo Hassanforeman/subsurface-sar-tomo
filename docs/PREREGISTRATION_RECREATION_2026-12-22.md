@@ -42,3 +42,16 @@
 **Fair comparison.** 100 held-out noise maps from the same processing, each within 0.75 in texture of at least one published map, are searched for in the same way with their own texture. Result 2 above is evaluated on them.
 
 **Line-up.** For each of the four "second Sphinx" maps, the five held-out maps closest to it in texture are set beside it in random order. A reader who has not seen the published maps should be able to pick out the published one if it differs from noise. The line-up is given to at least one judge who is told only that one map in each row may come from a different source.
+
+## Second addendum: many slices, several angles, no smoothing (test N4), fixed before its search
+**Why.** The maps of tests N and N3 come from one line, or four joined, and need an added smoothing step. The published maps have a different grain: broad patches crossed by thin threads along both axes. In talks both analysts describe many more slices than we used (*stated*: dozens to hundreds of sub-aperture pairs; many sections side by side; cuts at right angles, turned and shifted; level cuts; layers laid over each other). Development maps showed that this grain appears by itself, without any smoothing, when a large tracking window is slid one pixel at a time over the image. Tests N and N3 were stopped for this reason, N after three of its speckle blocks (no joined slices, no desert) and N3 before any search block was saved. What N had produced is kept and will be reported as incomplete.
+
+**Processing.** 295 overlapping pairs of half-band looks (*stated number, by Seyfzadeh*). The shift between the two looks of a pair is measured at every pixel by normalised correlation over a box window (*assumed*), giving a block of 448 x 512 positions x 295 looks. A Fourier transform along the looks gives a block in depth, 0.5 to 16.5 cycles over the aperture; its modulus is shown (*stated*). A picture is one cut through the block: a level cut (1, 3, 9 or 17 depths laid over each other) or an upright cut (1, 3, 9 or 17 parallel lines 4 pixels apart, at any angle).
+
+**What may be chosen** (*assumed list*): window 48, 64 or 96 pixels in each direction; separation 0.0226, 0.05, 0.1 or 0.2 of the band; detrend 0, 1 or 2; azimuth, range or complex shift; place, size and angle of the cut; depth or depth range; mean or maximum over the stack; levelling by row; power 0.5, 1 or 2 of the modulus; colour limits; quarter turn and flips. **No smoothing step.**
+
+**Score and rule.** As in N3, with the stricter texture limit 0.6. 400 blocks from synthetic speckle and 200 from bare desert, 300 cuts each, reported separately.
+
+**Fair comparison and line-up.** As in N3, with 100 fresh held-out maps from this processing (at most two from one block).
+
+*Development.* About 1,300 maps on seeds the search does not use; texture was measured, correlation with a target was not.
