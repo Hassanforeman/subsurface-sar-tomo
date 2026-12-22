@@ -36,3 +36,17 @@ Half-band looks overlap strongly, so the measured shift is one slow curve. The F
 - It says nothing about what lies beneath any of these places or beneath Giza.
 
 **A check for anyone with the original software:** multiply each pixel's series by a taper that falls to zero at both ends and repeat the transform; and compare the deepest layer with |last reading - first reading|.
+
+## Where the effect ends (exploratory, after the test)
+`src/explore_leak_robust.py`; one noise image, Gibraltar, Oslo and a Giza crop (Khufu, October 2024); window 64. Range over the four images, straight line removed: correlation of layer 16 with the ends; shafts.
+
+| Look width (part of the band) | separation 0.025 | 0.05 | 0.1 | 0.2 |
+|---|---|---|---|---|
+| 0.7 | 0.98 to 0.99; 1.9 to 2.0% | 0.99 to 1.00; 2.0% | 0.99 to 1.00; 2.0% | 0.92 to 0.97; 1.7 to 1.9% |
+| 0.5 (the locked test) | 0.97 to 0.99; 1.6 to 1.8% | 0.98 to 0.99; 1.8 to 1.9% | 0.98 to 0.99; 1.8 to 2.0% | 0.75 to 0.82; 0.1 to 0.2% |
+| 0.33 | 0.84 to 0.93; 0.2 to 1.8% | 0.91 to 0.95; 0.8 to 1.5% | 0.81 to 0.91; 0.4 to 0.8% | 0.06 to 0.36; 0.0% |
+| 0.2 | 0.22 to 0.50; 0.0 to 0.2% | 0.29 to 0.39; 0.0% | 0.01 to 0.46; 0.0% | 0.03 to 0.29; 0.0% |
+
+- Removing only the mean, or nothing, instead of a straight line changes little at look widths of 0.33 and more.
+- **The effect needs wide looks.** It is strong at half the band, which is what the publications describe, weaker at a third, and gone at a fifth. Where many readings reach the one-pixel limit (separation 0.2) it also fades.
+- So a map made with narrow looks would need another explanation for its shafts.
