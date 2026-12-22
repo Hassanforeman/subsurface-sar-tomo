@@ -10,7 +10,7 @@
 | S, accumulated pipeline against matched motion-free speckle | **Giza indistinguishable from motion-free speckle.** Scene p (phase correlation, occupied band): Giza 0.85 / 0.25 / 0.50 (03-08, 02-07, 02-08); Butte 0.99, Bingham 0.50, Komati 0.55, Cairo 0.55. All Holm-adjusted 1.00. Same with cross-correlation and with the published full-grid looks. |
 | T, motion imposed before look formation | On speckle: depth never recovered, gain about 0. On Giza crops with the v6.3 pipeline: recovered at 4 px only on 02-07 (4 cycles), never on 03-08. The v6.3 nulls must be worded "the output carries no information about ground motion". |
 | U, fixed master-slave pair | **Giza indistinguishable** (Holm 1.00 in all three). Butte differs (Holm 0.014 with 999 surrogates). |
-| V, error covariance | **Mechanism supported.** Predicted peak within 0.08 cell in 7 of 7 scenes. Shared-look-error model excluded (4.95 cells). Weakly correlated errors fit slightly better than independent ones in 5 of 7, so "random walk" is amended to "running total of nearly independent errors". |
+| V, error covariance | **Mechanism supported.** Predicted peak within 0.09 cell in 7 of 7 scenes. Shared-look-error model excluded (4.95 cells). Weakly correlated errors fit slightly better than independent ones in 5 of 7, so "random walk" is amended to "running total of nearly independent errors". |
 | W, test G with block intervals and pre-look motion | **Test G as published is insensitive** (imposed motion up to 8 px moves d by less than 0.2 in both primary scenes) and is not to be cited as a test of the shafts. With cross-correlation all intervals include zero; equivalence within 0.2 narrowly not shown on 03-08 (90 % interval -0.06 to 0.21). |
 
 ## Deviations
@@ -20,7 +20,7 @@
    statistic; the verdict is the same with either.
 3. **V:** the un-accumulated peak is also given without the leading zero of the increment series (inherited from the original
    pipeline). The conclusion does not change.
-4. **W** was repeated on the occupied band. No interval excludes zero; the response to imposed motion is weaker (at most 0.16 on 03-08).
+4. **W** was repeated on the occupied band. No interval excludes zero; the response to imposed motion is weaker (at most 0.17 on 03-08).
 5. A restart of the computer interrupted some runs. They were repeated from the start with the same seeds.
 
 ## Exploratory additions (not registered)
