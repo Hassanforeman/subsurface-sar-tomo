@@ -74,3 +74,12 @@ The primary result per scene is question 2; two scenes, Holm-corrected, threshol
 
 *Development.* One noise image with and without the planted oscillation (seed 900).
 On the development image the planted case gave p = 0.001 for question 2 and the plain case 0.81. In both, the best score at Campbell's Tomb and at the median unknown place was 1.0 of 1.0, so question 1 cannot separate them.
+
+## Fourth addendum: open water (test N6), fixed before its search
+**Why.** A tomogram-like picture has also been presented for the wreck of the *Titanic*, below about 3,800 m of sea (paper, section 7.3). Water is a natural control. Its surface does not keep its shape during a collect of tens of seconds, so no fixed scatterer is there to carry a vibration of the bed. If the processing gives the same kind of picture over open water as over speckle and desert, such a picture does not depend on anything fixed below.
+
+**Input.** The river Nile in the Capella scene of central Cairo (2024-11-23): one crop of 1,024 x 2,048 pixels chosen on brightness alone, clear of banks, bridges and bright objects. River water is not the sea and is 1 to 2 orders of magnitude darker than the city, so receiver noise may be a large part of the signal; the brightness is reported.
+
+**Processing, score and rule.** Exactly as test N4. 100 blocks, 300 cuts each. Compared with the first 100 speckle blocks and the first 100 desert blocks of N4 (equal budgets): share of cuts within the grain limit, and best r for each published map.
+
+**Reading.** If water does as well as speckle and desert (best r within 0.10 for at least four of five maps, grain share within a factor of two), the picture is reproduced over water. No statement is made about how the *Titanic* picture was made.
