@@ -55,3 +55,22 @@
 **Fair comparison and line-up.** As in N3, with 100 fresh held-out maps from this processing (at most two from one block).
 
 *Development.* About 1,300 maps on seeds the search does not use; texture was measured, correlation with a target was not.
+
+## Third addendum: known against unknown places (test N5), fixed before any real scene is scored
+**Why.** In a public talk M. Seyfzadeh describes calibrating depth on known shafts (Campbell's Tomb, a shaft beside Khufu) before going to the Osiris Shaft (*stated*). If the processing sees shafts, settings calibrated on one known shaft should do better at a second known shaft than settings calibrated at a place with no known shaft.
+
+**Places.** Osiris Shaft: coordinates of test P; levels 10, 22 and 33 m. Campbell's Tomb (LG 84): 29 58 31 N, 31 08 11 E, rounded to a second (about 15 m); the Harvard Giza archive places it on the north side of Khafre's causeway, north-west of the Sphinx. One level at 16.3 m, the historical depth of the central shaft. The best value within 20 m counts at Campbell and within 10 m at Osiris; the same distances apply at unknown places. Unknown places lie on a 16-pixel grid in the same crop, more than 40 m from both shafts, always in pairs with the same separation as the two shafts. Some unknown places hold smaller tombs, so "unknown" does not mean "empty".
+
+**Processing.** As in N4 on 768 x 768 crops of the Umbra scenes of 2023-02-07 and 2023-03-08. 72 settings (window 48, 64, 96; separation 0.0226, 0.05, 0.1, 0.2; detrend 1, 2; azimuth, range, complex) x 25 depth scales (0.06 to 0.5 cycles per metre). At each depth the modulus is replaced by its rank over the image (0 to 1); the score of a place is the mean rank over the shaft's levels.
+
+**Three questions, each answered by the share p of places or pairs that do at least as well as the known ones.**
+1. *Calibration:* is the best score at Campbell's Tomb higher than the best score at unknown places?
+2. *Transfer (primary):* with the setting that is best at Campbell's Tomb, how does Osiris rank among unknown places?
+3. *Agreement:* over the 1,800 settings, do the scores at the two known shafts rise and fall together more than at unknown pairs?
+
+The primary result per scene is question 2; two scenes, Holm-corrected, threshold 0.05. Questions 1 and 3 are descriptive.
+
+**Controls.** Three noise images with the same geometry per scene (negative). One noise image per scene with an oscillation of 0.05 pixel planted at the levels of both shafts, at 0.2 cycles per metre, within 8 m (positive). If question 2 does not find the planted case (p <= 0.05), a null result says nothing, and that is reported.
+
+*Development.* One noise image with and without the planted oscillation (seed 900).
+On the development image the planted case gave p = 0.001 for question 2 and the plain case 0.81. In both, the best score at Campbell's Tomb and at the median unknown place was 1.0 of 1.0, so question 1 cannot separate them.
