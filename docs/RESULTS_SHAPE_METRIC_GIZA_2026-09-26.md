@@ -7,7 +7,7 @@ scenes, aggregation, in-data positive control, secondary checks) were fixed in
 or scored.** Script: `src/shape_metric_giza.py`. Output: `runs/shape_metric_giza.json`
 (figure `runs/shape_metric_giza.png`, not committed — `runs/*.png` is gitignored).
 
-Stated prediction before the run (assistant, in session): all three scenes "not architecture-like",
+Stated prediction before the run: all three scenes "not architecture-like",
 controls passing.
 
 ## 1. Primary result (pre-registered rule)

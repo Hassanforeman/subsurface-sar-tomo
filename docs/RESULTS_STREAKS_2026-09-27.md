@@ -38,7 +38,7 @@ is shaft-shaped. It remains reported, not explained.
   That reading is an interpretation, not tested here (see §4).
 - A REJECTED outcome was pre-declared as *not* evidence of buried structure: it leaves the streaks
   unexplained by these three surface properties, nothing more. We withdraw the "surface-driven"
-  wording used in RESULTS_PRESS_IMAGES §5 and the chat.
+  wording used in RESULTS_PRESS_IMAGES §5.
 - The C.4 step-1 verdict (0/8, 4/8, 0/8) is unchanged (F.6).
 
 ## 4. Candidate next test (not run; would need its own pre-registration)

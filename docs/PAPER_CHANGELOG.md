@@ -1,5 +1,9 @@
 # What changed between versions of the paper
 
+**From version 6.9 to 7.0 (23 December 2026).** Shortened from 33 to 22 pages. Failed, undecided and side tests moved in full to a supplement and listed in §6.4 of the paper. The two time-stamped tests have their own sections (§§7.5, 7.6). No result was added or changed.
+
+**From version 6.8 (23 December 2026).** Added: a second time-stamped test on twelve further scenes, which explains upright shafts in the reconstruction (§7.4, Fig. 8). Corrected or tightened after a referee report: the headline of the surface test is given with its small-window value, Figure 6 uses a normalised tracker, the line-up with one judge is removed (it stays in the repository [37]), and the sentence on the *Titanic* image says only what the image shows.
+
 **From version 6.7 (23 December 2026).** Added: a time-stamped test on twelve scenes drawn by lot (§7.4), which passed. Corrected: the tracker of tests N4 to N6 and of Figure 6 is not normalised, contrary to what was stated; with normalisation the bright rim around a point *at rest* appears in 47 of 80 images and not in 75. The rectangles remain. No other result changes.
 
 **From version 6.6 (22 December 2026).** Added: a blind test of two detectors (§4.5), two longer collects (§6.8), a test of bright spots on a third (§6.9), and an account of how pictures of this kind can arise with nothing below (§7.4). The conclusions on the depth scale, the Umbra scenes and the published imagery are unchanged. Neither attempt at confirmation on new data succeeded, and both are reported in full.

@@ -7,7 +7,7 @@ An independent, **controls-first reproduction** of the single-pass SAR Doppler
 "micro-motion tomography" method of F. Biondi & C. Malanga — the method behind the
 disputed 2025 claims of an "underground city" beneath the Giza plateau.
 
-**Result, in short (paper v6.6):** the method, as published, gives no measurement of depth; the pipelines that can be
+**Result, in short (paper v7.0):** the method, as published, gives no measurement of depth; the pipelines that can be
 rebuilt from its paper and patent show, at Giza, no reproducible excess over motion-free radar speckle; and the recognisable
 shapes in the published images are not present in the tomograms shown beside them.
 
@@ -23,22 +23,29 @@ shapes in the published images are not present in the tomograms shown beside the
   master-slave pair that the paper and patent describe, each compared with matched, motion-free surrogates.
 - **One unexplained value.** On the lit faces of the pyramids, the accumulated reconstruction exceeds the surrogates in one of nine windows
   (Khafre, 8 February 2023; p = 0.004, 0.036 corrected). It lies at the usual shallow peak and is not repeated the day before or a month later.
+- **Hot spots lie on the surface.** On twelve scenes drawn by lot, with rules time-stamped beforehand, the hottest spots of the depth map lay
+  on the most sharply peaked tenth of the surface image in 12 of 12 (median 76% in a shared window, 24% with a small one, 10% by chance).
+- **One number becomes a shaft.** On twelve further scenes the deepest layer repeated the difference between the last and first reading of the
+  measured shift (rank correlation 0.98 or more). It is copied into every depth and draws an upright shaft, in noise as well. This needs looks with
+  soft edges; the shape of the published looks is not disclosed.
 - **The published imagery** has been audited separately; that audit does not depend on any reconstruction.
 
 What this does **not** show: that nothing lies beneath Giza, or that surface vibration of strongly driven structures cannot
 be measured from space. Earlier statements that the reconstruction was "faithful", that Bingham Canyon was "known-empty",
-and that known burial shafts had been shown to have no effect are withdrawn (paper, Appendix C).
+and that known burial shafts had been shown to have no effect are withdrawn (supplement, S16).
 
 This is a critique of method and mathematics, openly reproducible and falsifiable — **not an
 allegation of intent.**
 
 ## The paper
 
-`paper/Giza_SAR_Doppler_Reproduction_v6.6.pdf` is the current version (source: `paper/PAPER_v6.6_2026-12-22.md`).
+`paper/Giza_SAR_Doppler_Reproduction_v7.0.pdf` is the current version (source: `paper/PAPER_v7.0_2026-12-23.md`). Tests that failed or
+decided nothing, and further detail, are in `paper/Giza_SAR_Doppler_Reproduction_v7.0_Supplement.pdf`.
 Earlier versions are kept in `paper/` for the record. Build it (pandoc and xelatex) with:
 
 ```bash
-bash paper/build_v6.6.sh
+bash paper/build_v7.0.sh
+bash paper/build_v7.0.sh supplement
 ```
 
 The follow-up tests run with (X needs no satellite data):
@@ -81,7 +88,7 @@ python3 src/tomogram.py --selftest      # also: subaperture.py, micromotion.py, 
 
 ```
 subsurface-sar-tomo/
-├── paper/        the preprint + reportlab build scripts (build_v6.6.sh is current)
+├── paper/        the preprint + reportlab build scripts (build_v7.0.sh is current)
 ├── src/          the pipeline: subaperture, micromotion, tomogram, stack, steering stress test
 ├── docs/         method analysis, patent decode, ground-truth dossiers, technical reference
 ├── reference/    pinned scene metadata
