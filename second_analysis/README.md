@@ -13,11 +13,11 @@ Not included: detector B of the blind test (§4.5). Its answers were scored, but
 ## Repeat of the results by this project, 23 December 2026
 
 - `pyramid_and_surface/`: the four rule files match `lock`. The pyramid part was run again from the seeds with NumPy 2.5.3 and SciPy 1.18.1. The verdict at all 5,760 sites, the counts per window and the growth figures agree exactly; one distance between peaks, of 11,520, differs by one pixel and changes no figure. The 32 images of the surface control agree to 1e-16, including every null draw summarised in `control.csv`. The stationary objects (conditions A to E) were not run again.
-- `simulation_test_x/`: all 14,640 gains agree to 1e-11.
+- `simulation_test_x/`: all 14,640 gains in `individual.csv` agree to 1e-11.
 - `longer_collects/`: not run again. The ICEYE scene is void by the rules of this project's own plan (S11), so results from it are descriptive only.
 
 ## Notes
 
-- `pyramid_and_surface/`: one part of the supplied archive, about a different subject, is left out, with its rule file (`SHIP.md` in `lock`) and the script that drew the figures. `run.sh` is shortened accordingly. Large intermediate volumes are left out; they are made again from the seeds (about 16 GB of disk).
+- `pyramid_and_surface/`: one part of the supplied archive, about a different subject, is left out, with its rule file (`SHIP.md` in `lock`) and the script that drew the figures. `run.sh` is shortened accordingly. It also runs the stationary objects (`python sim.py`); the parts repeated here are `stepped.py`, `sim.py stepped`, `measure.py`, `control.py` and `crop.py`. Large intermediate volumes are left out; they are made again from the seeds (about 16 GB of disk).
 - "Shaft" in these files means a dark core closed off by a brighter rim for at least six consecutive spectral slices, at any of five chosen places in an image (the projected apex and the four brightest separate points). It is not the definition used in `src/tests_shafts.py`, where a shaft is a bright column.
 - `longer_collects/`: the supplied read-me file and a copy of a repository are left out. To run it, set `SAR_DATA` to the folder with the six windows listed in `inputs.sha256`.
