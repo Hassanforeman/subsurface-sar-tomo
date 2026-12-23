@@ -67,3 +67,24 @@ The second analyst's processing gives almost no shafts. It differs from this one
 Both trackers give the same answer for each look shape. Soft edges make the shift series smooth, so only the end gap reaches the deep layers. Hard edges add real scatter from pair to pair, which fills the deep layers with something else. Where the surface has strong points (Oslo, Miami) some shafts remain even then.
 
 **The question that decides whether this explanation can apply to the published maps: was a taper put on the looks, and which one?**
+
+## Ten shapes of look, twelve scenes (exploratory, after an outside check)
+The section above speaks of soft and hard edges. An outside check found this too coarse: a Taylor window of -30 dB, common in SAR, removes the relation in noise. `src/explore_leak_windows.py`, `runs/leak_windows.json`; normalised correlation, half-band looks, separation 0.05, window 64; three noise images and the twelve scenes of the test.
+
+| Shape of the looks | Value at the edge | Noise: correlation; shaft area | Twelve scenes: correlation | Twelve scenes: shaft area |
+|---|---|---|---|---|
+| Hann | 0 | 0.98 to 0.99; 1.87 to 1.89% | 0.98 to 0.99 | 1.83 to 1.98% |
+| Blackman | 0 | 0.98 to 0.98; 1.82 to 1.86% | 0.98 to 0.99 | 1.79 to 1.99% |
+| Kaiser 6 | 0.015 | 0.98 to 0.98; 1.86 to 1.88% | 0.98 to 0.99 | 1.81 to 2.00% |
+| Tukey 0.5 | 0 | 0.96 to 0.97; 1.47 to 1.55% | 0.96 to 0.98 | 1.47 to 1.91% |
+| Tukey 0.2 | 0 | 0.82 to 0.82; 0.08 to 0.16% | 0.82 to 0.91 | 0.14 to 1.79% |
+| Hamming | 0.08 | 0.76 to 0.79; 1.28 to 1.41% | 0.76 to 0.90 | 1.10 to 1.93% |
+| Kaiser 2.5 | 0.304 | 0.13 to 0.27; 0.00 to 0.00% | 0.10 to 0.52 | 0.00 to 1.53% |
+| Taylor 35 dB | 0.163 | 0.40 to 0.46; 0.18 to 0.37% | 0.36 to 0.73 | 0.22 to 1.75% |
+| Taylor 30 dB | 0.243 | 0.21 to 0.30; 0.00 to 0.01% | 0.19 to 0.60 | 0.00 to 1.57% |
+| rectangular | 1 | 0.02 to 0.15; 0.00 to 0.00% | -0.01 to 0.48 | 0.00 to 1.69% |
+
+- **The relation needs looks that fade gently to almost nothing at the edge** (Hann, Blackman, Kaiser 6, Tukey 0.5). A pedestal at the edge (Taylor, Kaiser 2.5, rectangular) or a steep fall (Tukey 0.2) weakens or removes it.
+- **Real scenes differ from noise.** With rectangular looks noise gives no shafts, but six of the twelve scenes keep them on 0.41% to 1.69% of the pixels (Montserrat, Kunming, Buenos Aires, Wallis, Oslo, Managua). There the correlation with the end gap is at most 0.48, so the end gap does not make them. Strong points of the surface are the likely cause; this was not tested by rule.
+
+**Erratum to the plan.** Section 3 of the plan says that at least nine scenes are needed for "confirmed"; two thirds of twelve is eight, which the code uses. Nine is the smallest number of usable scenes for any conclusion. The result, twelve of twelve, passes either way.

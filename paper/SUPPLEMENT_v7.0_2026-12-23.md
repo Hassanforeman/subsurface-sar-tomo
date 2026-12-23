@@ -173,7 +173,7 @@ A look at the pyramids alone, made afterwards and exploratory, explains why. Of 
 
 ## S13. Pictures from noise: details of §§7.4 and 7.6
 
-**Tracker of tests N4 to N6.** These tests track with an unnormalised local covariance, not with the normalised correlation of their plan (Table S5). All comparisons within them used the same tracker.
+**Tracker of tests N4 to N6.** These tests track with an unnormalised local covariance, not with the normalised correlation of their plan (Table S6). All comparisons within them used the same tracker.
 
 **Levelling.** The upright bars in a block of noise become tall when every depth is levelled to the same mean before display. Without that step the tallest body fell from 0.60 to 0.11 of the height of the block.
 
@@ -183,9 +183,26 @@ A look at the pyramids alone, made afterwards and exploratory, explains why. Of 
 
 **A rejected explanation of the shafts.** The first idea was that upright shafts are single bad readings of the tracker. It was tested and is wrong; the cause is the gap between the last and the first reading (§7.6).
 
+**Shape of the looks.** Table S4 extends the comparison of §7.6 to ten shapes of look (normalised correlation, half-band looks, separation 0.05, window 64; exploratory). Three noise images and the twelve scenes of the shaft test were used. The scenes that keep shafts with rectangular looks are Montserrat, Kunming, Buenos Aires, Wallis, Oslo and Managua.
+
+*Table S4 — correlation of the layer at 16 cycles with the end gap, and area of shafts, by shape of look.*
+
+| Shape | Edge value | Noise: correlation; shaft area | Twelve scenes: correlation | Twelve scenes: shaft area |
+|---|---|---|---|---|
+| Hann | 0 | 0.98 to 0.99; 1.87 to 1.89% | 0.98 to 0.99 | 1.83 to 1.98% |
+| Blackman | 0 | 0.98 to 0.98; 1.82 to 1.86% | 0.98 to 0.99 | 1.79 to 1.99% |
+| Kaiser 6 | 0.015 | 0.98 to 0.98; 1.86 to 1.88% | 0.98 to 0.99 | 1.81 to 2.00% |
+| Tukey 0.5 | 0 | 0.96 to 0.97; 1.47 to 1.55% | 0.96 to 0.98 | 1.47 to 1.91% |
+| Tukey 0.2 | 0 | 0.82 to 0.82; 0.08 to 0.16% | 0.82 to 0.91 | 0.14 to 1.79% |
+| Hamming | 0.08 | 0.76 to 0.79; 1.28 to 1.41% | 0.76 to 0.90 | 1.10 to 1.93% |
+| Kaiser 2.5 | 0.304 | 0.13 to 0.27; 0.00 to 0.00% | 0.10 to 0.52 | 0.00 to 1.53% |
+| Taylor 35 dB | 0.163 | 0.40 to 0.46; 0.18 to 0.37% | 0.36 to 0.73 | 0.22 to 1.75% |
+| Taylor 30 dB | 0.243 | 0.21 to 0.30; 0.00 to 0.01% | 0.19 to 0.60 | 0.00 to 1.57% |
+| rectangular | 1 | 0.02 to 0.15; 0.00 to 0.00% | −0.01 to 0.48 | 0.00 to 1.69% |
+
 ## S14. Where each result comes from
 
-*Table S4 — scripts, result files and plans.* Paths are in the project repository. Tests S to Z share src/lookpair.py.
+*Table S5 — scripts, result files and plans.* Paths are in the project repository. Tests S to Z share src/lookpair.py.
 
 | Result | Script | Result file | Plan |
 |---|---|---|---|
@@ -225,13 +242,13 @@ A look at the pyramids alone, made afterwards and exploratory, explains why. Of 
 | Recreation, tests N4, N5, N6 (§§7.4, 7.7) | src/test_n4_slices.py; src/test_n5_known.py | docs/RESULTS_RECREATION_\*.md | [36] |
 | Tracking window (§7.4) | src/test_window_edges.py; src/check_solid_square.py | runs/window_edges.json; runs/window_edges_ncc.json; runs/check_solid_square.json | exploratory |
 | Hot spots and surface (§7.5) | src/tests_surface.py; src/fetch_surface.py | runs/surface_locked/\*.json | [38] |
-| Origin of shafts (§7.6) | src/tests_leak.py; src/explore_leak.py; src/explore_leak_robust.py; src/explore_leak_taper.py; src/explore_glitch.py | runs/leak_locked/\*.json | [39] |
+| Origin of shafts (§7.6) | src/tests_leak.py; src/explore_leak.py; src/explore_leak_robust.py; src/explore_leak_taper.py; src/explore_leak_windows.py; src/explore_glitch.py | runs/leak_locked/\*.json; runs/leak_windows.json | [39] |
 | 2022 figures (§7.1) | src/figure_information.py | runs/figure_information\*.json | docs/PREREGISTRATION_FIGURES_2026-09-27.md |
 | 2026 slides (§7.2) | src/press_image_audit.py | runs/press_image_audit.json | docs/PREREGISTRATION_PRESS_IMAGES_2026-09-27.md |
 
 ## S15. Deviations from the plans, and the August predictions
 
-*Table S5 — deviations.*
+*Table S6 — deviations.*
 
 | Item | Planned | What happened |
 |------|-----|-----------|
@@ -250,6 +267,7 @@ A look at the pyramids alone, made afterwards and exploratory, explains why. Of 
 | Tests X–Z | as in [30] | test X was repeated with the image's quadratic phase removed, after its registered run had failed the agreement rule in the February geometry; both runs are filed, and Table 5 is from the second. The checks of the speckle proposition were added after the run |
 | New collects | confirmatory | three checks failed; reported as not confirmatory (S11) |
 | Bright spots, September 2024 | spots on the Khufu face | the plan did not require spots to lie on the pyramid, and none did (S12) |
+| Origin of shafts | the plan says that at least nine scenes are needed for a confirmation | two thirds of twelve is eight, which the code uses; nine is the smallest number of usable scenes for any conclusion. Twelve of twelve passes either way |
 | Recreation, tests N4, N5 and N6 | normalised correlation at every pixel | the code computed an unnormalised local covariance; all comparisons within these tests used the same tracker, and the window check was repeated with a normalised one (§7.4) |
 | Recreation, tests N and N3 | full searches | stopped early because their maps were too smooth; replaced by N4 before its search; not reported as complete |
 
@@ -268,4 +286,4 @@ Eight predictions for Giza were committed in August 2026. On the primary scene (
 - **Ratios** for the non-Giza sites at 16 or more looks in versions up to 6.3 rest on a July 2026 results document and are superseded by test S.
 - **Line-up.** A line-up of published maps among noise maps, with one judge, was removed from the paper; it stays in the repository [37].
 
-Version 7.0 shortens version 6.9 and moves material into this supplement. It adds no result. Changes between all versions are in docs/PAPER_CHANGELOG.md.
+Version 7.0 shortens version 6.9 and moves material into this supplement. It adds one exploratory comparison, of ten shapes of look (S13). Changes between all versions are in docs/PAPER_CHANGELOG.md.

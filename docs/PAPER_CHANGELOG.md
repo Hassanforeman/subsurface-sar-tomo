@@ -1,6 +1,6 @@
 # What changed between versions of the paper
 
-**From version 6.9 to 7.0 (23 December 2026).** Shortened from 33 to 22 pages. Failed, undecided and side tests moved in full to a supplement and listed in §6.4 of the paper. The two time-stamped tests have their own sections (§§7.5, 7.6). No result was added or changed.
+**From version 6.9 to 7.0 (23 December 2026).** Shortened from 33 to 22 pages. Failed, undecided and side tests moved in full to a supplement and listed in §6.4 of the paper. The two time-stamped tests have their own sections (§§7.5, 7.6). Added after an outside check of the shaft result: a comparison of ten shapes of look (§7.6, Table S4), which narrows the explanation to looks that fade gently at the edge, and the statement that six of twelve scenes keep shafts even with rectangular looks. No other result was added or changed.
 
 **From version 6.8 (23 December 2026).** Added: a second time-stamped test on twelve further scenes, which explains upright shafts in the reconstruction (§7.4, Fig. 8). Corrected or tightened after a referee report: the headline of the surface test is given with its small-window value, Figure 6 uses a normalised tracker, the line-up with one judge is removed (it stays in the repository [37]), and the sentence on the *Titanic* image says only what the image shows.
 

@@ -26,8 +26,8 @@ shapes in the published images are not present in the tomograms shown beside the
 - **Hot spots lie on the surface.** On twelve scenes drawn by lot, with rules time-stamped beforehand, the hottest spots of the depth map lay
   on the most sharply peaked tenth of the surface image in 12 of 12 (median 76% in a shared window, 24% with a small one, 10% by chance).
 - **One number becomes a shaft.** On twelve further scenes the deepest layer repeated the difference between the last and first reading of the
-  measured shift (rank correlation 0.98 or more). It is copied into every depth and draws an upright shaft, in noise as well. This needs looks with
-  soft edges; the shape of the published looks is not disclosed.
+  measured shift (rank correlation 0.98 or more). It is copied into every depth and draws an upright shaft, in noise as well. This needs looks that
+  fade gently at the edge; the shape of the published looks is not disclosed.
 - **The published imagery** has been audited separately; that audit does not depend on any reconstruction.
 
 What this does **not** show: that nothing lies beneath Giza, or that surface vibration of strongly driven structures cannot

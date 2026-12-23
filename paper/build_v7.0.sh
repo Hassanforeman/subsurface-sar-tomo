@@ -25,6 +25,7 @@ s = re.sub(r'(?m)^(\*Table S?\d)', r'\\needspace{9\\baselineskip}\n\n\1', s)
 s = s.replace(r'\needspace{9\baselineskip}'+'\n\n*Table 7 ', r'\needspace{16\baselineskip}'+'\n\n*Table 7 ')
 s = s.replace('| | 02-07 | 02-08 | 03-08 |\n|---|---|---|---|', '| | 02-07 | 02-08 | 03-08 |\n|---------|----|----|----|')
 s = s.replace('8 px |\n|---|---|---|---|---|', '8 px |\n|-------|-----|--|-----|-------|')
+s = re.sub(r'(?m)^(## S1[45]\. )', r'\\newpage\n\n\1', s)
 open(sys.argv[1], "w", encoding="utf-8").write(s)
 PY
 pandoc "$TMP/paper.md" -f markdown+raw_tex -o "$OUT" \
