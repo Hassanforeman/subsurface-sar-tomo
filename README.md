@@ -7,7 +7,7 @@ An independent, **controls-first reproduction** of the single-pass SAR Doppler
 "micro-motion tomography" method of F. Biondi & C. Malanga — the method behind the
 disputed 2025 claims of an "underground city" beneath the Giza plateau.
 
-**Result, in short (paper v7.2):** the method, as published, gives no measurement of depth; the pipelines that can be
+**Result, in short (paper v7.3):** the method, as published, gives no measurement of depth; the pipelines that can be
 rebuilt from its paper and patent show, at Giza, no reproducible excess over motion-free radar speckle; and the tomograms
 shown in the published figures do not by themselves establish the detailed shapes presented beside them.
 
@@ -39,13 +39,13 @@ allegation of intent.**
 
 ## The paper
 
-`paper/Giza_SAR_Doppler_Reproduction_v7.2.pdf` is the current version (source: `paper/PAPER_v7.2_2026-12-23.md`). Tests that failed or
-decided nothing, and further detail, are in `paper/Giza_SAR_Doppler_Reproduction_v7.2_Supplement.pdf`.
+`paper/Giza_SAR_Doppler_Reproduction_v7.3.pdf` is the current version (source: `paper/PAPER_v7.3_2026-12-23.md`). Tests that failed or
+decided nothing, and further detail, are in `paper/Giza_SAR_Doppler_Reproduction_v7.3_Supplement.pdf`.
 Earlier versions are kept in `paper/` for the record. Build it (pandoc and xelatex) with:
 
 ```bash
-bash paper/build_v7.2.sh
-bash paper/build_v7.2.sh supplement
+bash paper/build_v7.3.sh
+bash paper/build_v7.3.sh supplement
 ```
 
 The follow-up tests run with (X needs no satellite data):
@@ -88,8 +88,9 @@ python3 src/tomogram.py --selftest      # also: subaperture.py, micromotion.py, 
 
 ```
 subsurface-sar-tomo/
-├── paper/        the preprint + reportlab build scripts (build_v7.2.sh is current)
+├── paper/        the preprint + reportlab build scripts (build_v7.3.sh is current)
 ├── src/          the pipeline: subaperture, micromotion, tomogram, stack, steering stress test
+├── second_analysis/  independent code and results of the second analyst
 ├── docs/         method analysis, patent decode, ground-truth dossiers, technical reference
 ├── reference/    pinned scene metadata
 ├── data/         raw SAR scenes land here (gitignored — fetched from open buckets)

@@ -1,0 +1,17 @@
+name,axis,test,both,lost,gained,neither
+pyramid,az,rim,26,58,14,142
+pyramid,az,room,0,0,0,240
+pyramid,rg,rim,2,89,3,146
+pyramid,rg,room,0,0,0,240
+stones,az,rim,29,56,12,143
+stones,az,room,0,0,0,240
+stones,rg,rim,5,80,2,153
+stones,rg,room,0,0,0,240
+pixels,az,rim,30,85,7,118
+pixels,az,room,0,0,0,240
+pixels,rg,rim,6,114,2,118
+pixels,rg,room,0,0,0,240
+plain,az,rim,1,5,8,226
+plain,az,room,0,0,0,240
+plain,rg,rim,0,9,7,224
+plain,rg,room,0,0,0,240

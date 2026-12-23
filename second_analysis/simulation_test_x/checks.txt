@@ -1,0 +1,6 @@
+0207 1024 static and +1 locations [np.int64(0), np.int64(1)]
+0207 2048 static and +1 locations [np.int64(0), np.int64(1)]
+max change NCC/PC [4.57700791e-08 2.20907142e-06]
+0308 1024 static and +1 locations [np.int64(0), np.int64(1)]
+0308 2048 static and +1 locations [np.int64(0), np.int64(1)]
+max change NCC/PC [1.99911310e-08 6.07121274e-07]
